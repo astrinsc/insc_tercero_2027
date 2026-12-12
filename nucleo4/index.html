@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%231f4fa3%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soluciones con sentido · Cuadernillos por fases</title>
+<meta name="description" content="Guía para desarrollar un proyecto tecnológico por fases.">
+<script>try{var t=localStorage.getItem('psentido_tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>:root{color-scheme:light dark;
+--bg:light-dark(#f6f7fb,#11151c);--card:light-dark(#fff,#1a2029);--card2:light-dark(#eef2fb,#232b37);
+--ink:light-dark(#1d2433,#e6e9ef);--mute:light-dark(#566074,#a9b1bf);--line:light-dark(#d9deea,#334050);
+--acc:light-dark(#1f4fa3,#8fb3ff);--acc2:light-dark(#0f7b6c,#5fd3bf);--accbg:light-dark(#e8f0fe,#1d2a44);
+--ok:light-dark(#1a7f4b,#5fd38f);--okbg:light-dark(#e7f6ee,#16301f);--bad:light-dark(#b42318,#ff8b80);--badbg:light-dark(#fdecea,#3a1d1b);
+--warn:light-dark(#8a5a00,#ffcf66);--warnbg:light-dark(#fff5e0,#352a12);
+--r:14px;--sh:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+.top{background:linear-gradient(120deg,#1f4fa3,#0f7b6c);color:#fff;padding:14px 18px 16px}
+.top .inst{font-size:.82rem;opacity:.9;margin:0;letter-spacing:.02em}
+.top .tit{font-size:1.08rem;font-weight:700;margin:2px 0 0}
+.steps{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:6px 10px;overflow-x:auto;scrollbar-width:thin}
+.steps a{white-space:nowrap;text-decoration:none;color:var(--mute);font-weight:600;font-size:.9rem;padding:7px 11px;border-radius:999px}
+.steps a:hover{background:var(--card2)}
+.steps a[aria-current=page]{background:var(--acc);color:light-dark(#fff,#0b1220)}
+.steps .sp{flex:1}
+.theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 10px;font-size:.85rem;cursor:pointer;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:18px 16px 40px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;box-shadow:var(--sh);margin-bottom:18px}
+.kicker{display:inline-block;background:var(--accbg);color:var(--acc);font-weight:700;font-size:.82rem;border-radius:999px;padding:3px 12px;margin:0 0 8px}
+h1{font-size:clamp(1.5rem,4.5vw,2.05rem);line-height:1.2;margin:.1em 0 .35em}
+.lead{font-size:1.06rem;color:var(--mute);margin:0 0 12px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;text-decoration:none;font-size:.88rem;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--ink);background:var(--card2)}
+.toc a.hl{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1220)}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 22px 18px;margin:0 0 18px;box-shadow:var(--sh)}
+h2{font-size:1.38rem;line-height:1.25;margin:18px 0 10px;color:var(--acc)}
+h3{font-size:1.12rem;margin:20px 0 6px}
+h4{margin:0 0 4px}
+p{margin:.45em 0 .8em}
+ul,ol{padding-left:1.4em;margin:.3em 0 .9em}li{margin:.25em 0}
+strong{font-weight:700}
+.callout{border-left:5px solid var(--acc);background:var(--accbg);padding:12px 15px;border-radius:0 10px 10px 0;margin:12px 0;white-space:pre-line}
+.callout.warn{border-color:var(--warn);background:var(--warnbg)}
+.callout.goal{border-color:var(--acc2);background:light-dark(#e6f6f3,#15302c)}
+.callout.info{border-color:var(--acc2)}
+pre{background:light-dark(#f2f4f8,#0c1016);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:14.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;margin:6px 0 12px;tab-size:4}
+.cap{font-weight:700;margin-bottom:2px}
+.tw{overflow-x:auto;margin:8px 0 14px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:700}
+tr:last-child td{border-bottom:0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.cmp>div{border-radius:10px;padding:10px 13px}
+.cmp .bad{background:var(--badbg);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.cmp .good{background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.cmp .bad b{color:var(--bad)}.cmp .good b{color:var(--ok)}
+.cmp p{margin:.3em 0 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin:8px 0 12px}
+.ficha{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--card2)}
+.ficha h4{color:var(--acc);font-size:1.02rem}
+.ficha dl{margin:0;font-size:.93rem}.ficha dt{font-weight:700;color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;margin-top:6px}.ficha dd{margin:0}
+.sym{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.sym figure{margin:0;text-align:center;font-size:.85rem}
+.sym svg{width:100%;max-width:140px;height:auto}
+svg .sh{fill:var(--accbg);stroke:var(--ink);stroke-width:1.6}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif;text-anchor:middle}
+svg text.sm{font-size:12px}svg text.lb{font-weight:700;text-anchor:start;fill:var(--acc2)}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}svg .ahd{fill:var(--ink)}
+.flow{margin:10px auto 16px;max-width:480px;text-align:center}.flow svg{width:100%;height:auto}
+.flow figcaption{font-size:.9rem;color:var(--mute)}
+/* formulario */
+#trabajo{border:2px solid var(--acc)}
+.saved{font-size:.88rem;color:var(--ok);margin:0 0 6px}
+label{display:block;font-weight:650;margin:12px 0 4px}
+.req{color:var(--bad)}
+.help{font-size:.9rem;color:var(--mute);margin:-2px 0 6px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:light-dark(#fff,#0f141b);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px}
+textarea{resize:vertical;min-height:2.6em}
+textarea.mono{font:15px/1.5 ui-monospace,Consolas,"DejaVu Sans Mono",monospace;white-space:pre;overflow-x:auto}
+input:focus,textarea:focus,select:focus{outline:3px solid color-mix(in srgb,var(--acc) 35%,transparent);border-color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.br{border:1px solid var(--line);border-radius:12px;padding:4px 13px 12px;margin:10px 0;background:var(--card2)}
+.brh{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.brh small{color:var(--mute)}
+.it{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.it .itl{margin:0;font-weight:500}
+.ct{margin:18px 0 4px;color:var(--acc)}
+select.st[data-v=Listo]{background:var(--okbg);border-color:var(--ok)}
+select.st[data-v="En proceso"]{background:var(--warnbg);border-color:var(--warn)}
+select.st[data-v=Falta]{background:var(--badbg);border-color:var(--bad)}
+.bar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .3s}
+.bar.big{height:16px}
+.self{list-style:none;padding:0}.self label{font-weight:500;display:flex;gap:9px;align-items:flex-start;margin:6px 0}
+.self input{width:auto;margin-top:.35em;transform:scale(1.25)}
+button,.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:650;font-size:.95rem;border:0;border-radius:10px;padding:10px 15px;background:var(--acc);color:light-dark(#fff,#0b1220);cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+button:hover,.btn:hover{filter:brightness(1.08)}
+button.alt,.btn.alt{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+button.mini{padding:4px 10px;font-size:.82rem;background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+/* entrega */
+#entrega{border:2px solid var(--acc2)}
+.pasos{list-style:none;padding:0;counter-reset:p}
+.pasos>li{counter-increment:p;position:relative;padding:4px 0 12px 48px;margin:8px 0;border-bottom:1px solid var(--line)}
+.pasos>li:last-child{border-bottom:0}
+.pasos>li::before{content:counter(p);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--acc2);color:#fff;font-weight:800;display:grid;place-items:center}
+.pasos h3{margin:4px 0}
+.mail{font-weight:700;font-size:1.05rem;user-select:all;display:inline-block;white-space:nowrap}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--card2);padding:1px 5px;border-radius:5px;font-size:.92em;word-break:break-word}
+#msg{min-height:1.4em;font-weight:650;color:var(--ok);margin:8px 0}
+#msg.err{color:var(--bad)}
+details.more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.more summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pie-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer{text-align:center;font-size:.85rem;color:var(--mute);padding:18px 16px 30px;border-top:1px solid var(--line);background:var(--card)}
+footer p{margin:.2em 0}
+/* índice */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+a.card:hover{border-color:var(--acc);box-shadow:var(--sh)}
+.card .n{font-size:.8rem;font-weight:800;color:var(--acc2);text-transform:uppercase;letter-spacing:.04em}
+.card h3{margin:2px 0 4px;color:var(--acc)}
+.card p{margin:0;font-size:.93rem;color:var(--mute)}
+.card .tag{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pct{font-size:1.6rem;font-weight:800;color:var(--acc)}
+@media (max-width:640px){
+ body{font-size:16.5px}
+ main{padding:12px 10px 30px}
+ section,.hero{padding:4px 15px 14px;border-radius:12px}.hero{padding:16px 15px 14px}
+ .row,.cmp{grid-template-columns:1fr}
+ .sym{grid-template-columns:1fr 1fr}
+ .it{grid-template-columns:1fr}
+ .pasos>li{padding-left:42px}
+ th,td{padding:7px 8px}
+}
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff;font-size:11pt}
+ .steps,.toc,#entrega,.pie-nav,button,.btn,.theme,.saved,#prog,details{display:none!important}
+ section,.hero{box-shadow:none;border:1px solid #bbb;break-inside:auto}
+ #trabajo{break-before:page}
+ h2,h3,.ficha,.br,.cmp,tr,.it{break-inside:avoid}h2,h3{break-after:avoid}
+ input,textarea,select{display:none!important}
+ .pv{border:1px solid #999;border-radius:6px;padding:6px 8px;white-space:pre-wrap;min-height:1.6em;margin:2px 0 6px}
+ .top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ footer{border:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><p class="inst" data-c="{institucion} · {nivel} · {materia} · {anio} {cursos}">Instituto Nuestra Señora del Carmen</p>
+<p class="tit" data-c="{titulo} · Núcleo {nucleo}">Soluciones con sentido · Núcleo 4</p></header>
+<nav class="steps" aria-label="Fases del proyecto"><a href="index.html" aria-current="page">Inicio</a><a href="fase1.html">Fase 1</a><a href="fase2.html">Fase 2</a><a href="fase3.html">Fase 3</a><a href="fase4.html">Fase 4</a><span class="sp"></span><button type="button" class="theme" id="theme">🌙 Modo oscuro</button></nav>
+<main>
+<div class="hero">
+<p class="kicker" data-c="Núcleo {nucleo} · Cuadernillos de trabajo por fases">Núcleo 4 · Cuadernillos de trabajo por fases</p>
+<h1 data-c="{titulo}">Soluciones con sentido: innovación para mi comunidad</h1>
+<p class="lead">Una guía para desarrollar, paso a paso, un proyecto tecnológico que resuelva un problema real de la escuela o del barrio, usando la programación y la inteligencia artificial con criterio.</p>
+<p>Diseñado por <b data-c="{docente}">Esp. Ing. Astri Edith Andrada Tivani</b></p>
+</div>
+
+<section>
+<h2>¿Cómo se usa esta guía?</h2>
+<ol class="pasos">
+<li><h3>Leé la teoría de la fase</h3><p>Cada fase explica los conceptos con ejemplos y tiene fichas de <b>conceptos clave</b> («¿qué es?» y «¿para qué sirve?»).</p></li>
+<li><h3>Completá el trabajo en la misma página</h3><p>Al final de cada fase está el formulario. Se guarda solo mientras escribís, <b>pero únicamente en ese navegador</b>. En una computadora compartida, descargá una copia de respaldo al terminar cada clase.</p></li>
+<li><h3>Descargá tu entrega en Word</h3><p>Con un botón se baja un archivo con todas tus respuestas, listo para enviar.</p></li>
+<li><h3>Envialo por mail a tu docente</h3><p>Los botones abren el mail con destinatario y asunto ya escritos. Solo adjuntás el archivo con el clip 📎. Dirección: <b class="mail" data-c="{email}">astriandrada@gmail.com</b></p></li>
+</ol>
+</section>
+
+<section>
+<h2>Elegí tu fase</h2>
+<div class="cards"><a class="card" href="fase1.html"><span class="n">Fase 1 · Individual</span><h3>Proyectos tecnológicos e innovación comunitaria</h3><p>Qué es un proyecto tecnológico, cómo detectar y fundamentar un problema, y cómo evaluar una solución.</p><span class="tag">Entregás: 3 problemas, fundamentación, idea de solución y evaluación.</span></a><a class="card" href="fase2.html"><span class="n">Fase 2 · En equipo</span><h3>Diseño de la solución y uso reflexivo de la IA</h3><p>Equipo y roles, algoritmo, diagrama de flujo, pseudocódigo, modelos de lenguaje, prompts R.C.I.F. y bitácora de IA.</p><span class="tag">Entregan: acta, diseño, pseudocódigo, prompt, bitácora y foto del diagrama.</span></a><a class="card" href="fase3.html"><span class="n">Fase 3 · En equipo</span><h3>Prototipado y prueba</h3><p>Variables y constantes, módulos y eventos, prototipo, casos de prueba, depuración, IA ética y preparación de la IPI.</p><span class="tag">Entregan: organización, prototipo, pruebas, mejora, bitácora y guion de la IPI.</span></a><a class="card" href="fase4.html"><span class="n">Fase 4 · En equipo · no se califica</span><h3>Revisión y plan de mejora</h3><p>Punto de control: tablero de avance, revisión de la fundamentación y plan de correcciones antes de la IPI.</p><span class="tag">Entregan: tablero, fundamentación y plan de correcciones.</span></a></div>
+</section>
+
+<section>
+<h2>¿Cómo se evalúa el núcleo?</h2>
+<div class="cards">
+<div class="card"><span class="pct">30 %</span><h3>Proceso de trabajo</h3><p><b>Fases 1 y 2.</b> Claridad en la definición del problema, planificación de la solución y registro del uso de IA.</p></div>
+<div class="card"><span class="pct">40 %</span><h3>Desarrollo del prototipo</h3><p><b>Fase 3.</b> Que la solución funcione, que use estructuras básicas de programación o lógica y que el equipo sepa mejorarla.</p></div>
+<div class="card"><span class="pct">30 %</span><h3>Presentación final (IPI)</h3><p>Explicar el proyecto, fundamentar decisiones y describir el proceso. También se valoran la participación, el compromiso y el cumplimiento de las tareas.</p></div>
+</div>
+<p class="help">La Fase 4 es un punto de control: no se califica, pero ayuda a llegar mejor a la IPI.</p>
+</section>
+
+<section>
+<h2>Aviso</h2>
+<p data-c="Material de uso exclusivo del {institucion}. Fue elaborado para estudiantes de {anio} del {nivel}. No está autorizada su reproducción, distribución ni uso fuera del ámbito institucional sin autorización de su autora.">Material de uso exclusivo del Instituto Nuestra Señora del Carmen.</p>
+</section>
+</main>
+<footer><p data-c="{institucion} · {nivel} · {anio}">Instituto Nuestra Señora del Carmen</p>
+<p>Diseñado por <b data-c="{docente}">Esp. Ing. Astri Edith Andrada Tivani</b> · Consultas: <span data-c="{email}">astriandrada@gmail.com</span></p>
+<p data-c="Material de uso exclusivo institucional · © {ciclo}">Material de uso exclusivo institucional · © 2027</p></footer>
+<script src="config.js"></script>
+<script>(function(){var r=document.documentElement,b=document.getElementById('theme');if(!b)return;
+function cur(){return r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function lab(){b.textContent=cur()==='dark'?'☀️ Modo claro':'🌙 Modo oscuro'}
+lab();b.onclick=function(){var d=cur()==='dark'?'light':'dark';r.dataset.theme=d;try{localStorage.setItem('psentido_tema',d)}catch(e){}lab()}})();
+(function(){var D={institucion:'Instituto Nuestra Señora del Carmen',titulo:'Soluciones con sentido: innovación para mi comunidad',nucleo:'4',materia:'Educación Tecnológica',anio:'3.er año',cursos:'A y B',nivel:'Nivel Secundario',docente:'Esp. Ing. Astri Edith Andrada Tivani',email:'astriandrada@gmail.com',ciclo:'2027'};
+var C=Object.assign({},D,window.PROYECTO||{});document.querySelectorAll('[data-c]').forEach(function(e){e.textContent=e.getAttribute('data-c').replace(/\{(\w+)\}/g,function(m,k){return k in C?C[k]:m})});
+document.title=C.titulo+' · Núcleo '+C.nucleo;})();</script>
+</body>
+</html>
