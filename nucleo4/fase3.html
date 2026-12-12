@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%231f4fa3%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fase 3 · Prototipado y prueba</title>
+<meta name="description" content="Cuadernillo de trabajo de la Fase 3: Prototipado y prueba.">
+<script>try{var t=localStorage.getItem('psentido_tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>:root{color-scheme:light dark;
+--bg:light-dark(#f6f7fb,#11151c);--card:light-dark(#fff,#1a2029);--card2:light-dark(#eef2fb,#232b37);
+--ink:light-dark(#1d2433,#e6e9ef);--mute:light-dark(#566074,#a9b1bf);--line:light-dark(#d9deea,#334050);
+--acc:light-dark(#1f4fa3,#8fb3ff);--acc2:light-dark(#0f7b6c,#5fd3bf);--accbg:light-dark(#e8f0fe,#1d2a44);
+--ok:light-dark(#1a7f4b,#5fd38f);--okbg:light-dark(#e7f6ee,#16301f);--bad:light-dark(#b42318,#ff8b80);--badbg:light-dark(#fdecea,#3a1d1b);
+--warn:light-dark(#8a5a00,#ffcf66);--warnbg:light-dark(#fff5e0,#352a12);
+--r:14px;--sh:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+.top{background:linear-gradient(120deg,#1f4fa3,#0f7b6c);color:#fff;padding:14px 18px 16px}
+.top .inst{font-size:.82rem;opacity:.9;margin:0;letter-spacing:.02em}
+.top .tit{font-size:1.08rem;font-weight:700;margin:2px 0 0}
+.steps{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:6px 10px;overflow-x:auto;scrollbar-width:thin}
+.steps a{white-space:nowrap;text-decoration:none;color:var(--mute);font-weight:600;font-size:.9rem;padding:7px 11px;border-radius:999px}
+.steps a:hover{background:var(--card2)}
+.steps a[aria-current=page]{background:var(--acc);color:light-dark(#fff,#0b1220)}
+.steps .sp{flex:1}
+.theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 10px;font-size:.85rem;cursor:pointer;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:18px 16px 40px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;box-shadow:var(--sh);margin-bottom:18px}
+.kicker{display:inline-block;background:var(--accbg);color:var(--acc);font-weight:700;font-size:.82rem;border-radius:999px;padding:3px 12px;margin:0 0 8px}
+h1{font-size:clamp(1.5rem,4.5vw,2.05rem);line-height:1.2;margin:.1em 0 .35em}
+.lead{font-size:1.06rem;color:var(--mute);margin:0 0 12px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;text-decoration:none;font-size:.88rem;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--ink);background:var(--card2)}
+.toc a.hl{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1220)}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 22px 18px;margin:0 0 18px;box-shadow:var(--sh)}
+h2{font-size:1.38rem;line-height:1.25;margin:18px 0 10px;color:var(--acc)}
+h3{font-size:1.12rem;margin:20px 0 6px}
+h4{margin:0 0 4px}
+p{margin:.45em 0 .8em}
+ul,ol{padding-left:1.4em;margin:.3em 0 .9em}li{margin:.25em 0}
+strong{font-weight:700}
+.callout{border-left:5px solid var(--acc);background:var(--accbg);padding:12px 15px;border-radius:0 10px 10px 0;margin:12px 0;white-space:pre-line}
+.callout.warn{border-color:var(--warn);background:var(--warnbg)}
+.callout.goal{border-color:var(--acc2);background:light-dark(#e6f6f3,#15302c)}
+.callout.info{border-color:var(--acc2)}
+pre{background:light-dark(#f2f4f8,#0c1016);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:14.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;margin:6px 0 12px;tab-size:4}
+.cap{font-weight:700;margin-bottom:2px}
+.tw{overflow-x:auto;margin:8px 0 14px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:700}
+tr:last-child td{border-bottom:0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.cmp>div{border-radius:10px;padding:10px 13px}
+.cmp .bad{background:var(--badbg);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.cmp .good{background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.cmp .bad b{color:var(--bad)}.cmp .good b{color:var(--ok)}
+.cmp p{margin:.3em 0 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin:8px 0 12px}
+.ficha{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--card2)}
+.ficha h4{color:var(--acc);font-size:1.02rem}
+.ficha dl{margin:0;font-size:.93rem}.ficha dt{font-weight:700;color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;margin-top:6px}.ficha dd{margin:0}
+.sym{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.sym figure{margin:0;text-align:center;font-size:.85rem}
+.sym svg{width:100%;max-width:140px;height:auto}
+svg .sh{fill:var(--accbg);stroke:var(--ink);stroke-width:1.6}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif;text-anchor:middle}
+svg text.sm{font-size:12px}svg text.lb{font-weight:700;text-anchor:start;fill:var(--acc2)}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}svg .ahd{fill:var(--ink)}
+.flow{margin:10px auto 16px;max-width:480px;text-align:center}.flow svg{width:100%;height:auto}
+.flow figcaption{font-size:.9rem;color:var(--mute)}
+/* formulario */
+#trabajo{border:2px solid var(--acc)}
+.saved{font-size:.88rem;color:var(--ok);margin:0 0 6px}
+label{display:block;font-weight:650;margin:12px 0 4px}
+.req{color:var(--bad)}
+.help{font-size:.9rem;color:var(--mute);margin:-2px 0 6px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:light-dark(#fff,#0f141b);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px}
+textarea{resize:vertical;min-height:2.6em}
+textarea.mono{font:15px/1.5 ui-monospace,Consolas,"DejaVu Sans Mono",monospace;white-space:pre;overflow-x:auto}
+input:focus,textarea:focus,select:focus{outline:3px solid color-mix(in srgb,var(--acc) 35%,transparent);border-color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.br{border:1px solid var(--line);border-radius:12px;padding:4px 13px 12px;margin:10px 0;background:var(--card2)}
+.brh{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.brh small{color:var(--mute)}
+.it{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.it .itl{margin:0;font-weight:500}
+.ct{margin:18px 0 4px;color:var(--acc)}
+select.st[data-v=Listo]{background:var(--okbg);border-color:var(--ok)}
+select.st[data-v="En proceso"]{background:var(--warnbg);border-color:var(--warn)}
+select.st[data-v=Falta]{background:var(--badbg);border-color:var(--bad)}
+.bar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .3s}
+.bar.big{height:16px}
+.self{list-style:none;padding:0}.self label{font-weight:500;display:flex;gap:9px;align-items:flex-start;margin:6px 0}
+.self input{width:auto;margin-top:.35em;transform:scale(1.25)}
+button,.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:650;font-size:.95rem;border:0;border-radius:10px;padding:10px 15px;background:var(--acc);color:light-dark(#fff,#0b1220);cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+button:hover,.btn:hover{filter:brightness(1.08)}
+button.alt,.btn.alt{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+button.mini{padding:4px 10px;font-size:.82rem;background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+/* entrega */
+#entrega{border:2px solid var(--acc2)}
+.pasos{list-style:none;padding:0;counter-reset:p}
+.pasos>li{counter-increment:p;position:relative;padding:4px 0 12px 48px;margin:8px 0;border-bottom:1px solid var(--line)}
+.pasos>li:last-child{border-bottom:0}
+.pasos>li::before{content:counter(p);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--acc2);color:#fff;font-weight:800;display:grid;place-items:center}
+.pasos h3{margin:4px 0}
+.mail{font-weight:700;font-size:1.05rem;user-select:all;display:inline-block;white-space:nowrap}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--card2);padding:1px 5px;border-radius:5px;font-size:.92em;word-break:break-word}
+#msg{min-height:1.4em;font-weight:650;color:var(--ok);margin:8px 0}
+#msg.err{color:var(--bad)}
+details.more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.more summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pie-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer{text-align:center;font-size:.85rem;color:var(--mute);padding:18px 16px 30px;border-top:1px solid var(--line);background:var(--card)}
+footer p{margin:.2em 0}
+/* índice */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+a.card:hover{border-color:var(--acc);box-shadow:var(--sh)}
+.card .n{font-size:.8rem;font-weight:800;color:var(--acc2);text-transform:uppercase;letter-spacing:.04em}
+.card h3{margin:2px 0 4px;color:var(--acc)}
+.card p{margin:0;font-size:.93rem;color:var(--mute)}
+.card .tag{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pct{font-size:1.6rem;font-weight:800;color:var(--acc)}
+@media (max-width:640px){
+ body{font-size:16.5px}
+ main{padding:12px 10px 30px}
+ section,.hero{padding:4px 15px 14px;border-radius:12px}.hero{padding:16px 15px 14px}
+ .row,.cmp{grid-template-columns:1fr}
+ .sym{grid-template-columns:1fr 1fr}
+ .it{grid-template-columns:1fr}
+ .pasos>li{padding-left:42px}
+ th,td{padding:7px 8px}
+}
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff;font-size:11pt}
+ .steps,.toc,#entrega,.pie-nav,button,.btn,.theme,.saved,#prog,details{display:none!important}
+ section,.hero{box-shadow:none;border:1px solid #bbb;break-inside:auto}
+ #trabajo{break-before:page}
+ h2,h3,.ficha,.br,.cmp,tr,.it{break-inside:avoid}h2,h3{break-after:avoid}
+ input,textarea,select{display:none!important}
+ .pv{border:1px solid #999;border-radius:6px;padding:6px 8px;white-space:pre-wrap;min-height:1.6em;margin:2px 0 6px}
+ .top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ footer{border:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><p class="inst" data-c="{institucion} · {nivel} · {materia} · {anio} {cursos}">Instituto Nuestra Señora del Carmen</p>
+<p class="tit" data-c="{titulo} · Núcleo {nucleo}">Soluciones con sentido · Núcleo 4</p></header>
+<nav class="steps" aria-label="Fases del proyecto"><a href="index.html">Inicio</a><a href="fase1.html">Fase 1</a><a href="fase2.html">Fase 2</a><a href="fase3.html" aria-current="page">Fase 3</a><a href="fase4.html">Fase 4</a><span class="sp"></span><button type="button" class="theme" id="theme">🌙 Modo oscuro</button></nav>
+<main>
+<div class="hero">
+<p class="kicker">Fase 3 · En equipo, hasta 5 integrantes</p>
+<h1>Prototipado y prueba</h1>
+<p class="lead">Llegó el momento de construir. En esta fase el equipo convierte el diseño en un prototipo que funcione, lo prueba con distintos casos, corrige errores y prepara la presentación final.</p>
+<ul class="toc" aria-label="En esta página"><li><a href="#s0">Para empezar</a></li><li><a href="#s1">Antes de prototipar: organizar la solución</a></li><li><a href="#s2">El prototipo</a></li><li><a href="#s3">Probar, depurar y mejorar</a></li><li><a href="#s4">La IA como apoyo: uso ético y responsable</a></li><li><a href="#s5">La presentación final (IPI)</a></li><li><a href="#s6">Conceptos clave</a></li><li><a href="#s7">Actividades</a></li><li><a class="hl" href="#trabajo">✏️ Trabajo del equipo</a></li><li><a class="hl" href="#entrega">📧 Entregar</a></li></ul>
+</div>
+<noscript><section><p><b>Esta página necesita JavaScript activado</b> para mostrar el contenido y guardar el trabajo.</p></section></noscript>
+<div id="content"></div>
+
+<section id="trabajo">
+<h2>✏️ Trabajo del equipo</h2>
+<p>Completen cada campo entre todos. Los marcados con <span class="req">*</span> son obligatorios.</p>
+<p class="saved" id="saved"></p>
+<div class="callout warn">Lo que escriben se guarda <b>solo en este navegador y en esta computadora o celular</b>. Si usan una computadora compartida, al terminar cada clase descarguen una <b>copia de respaldo</b> (en «Más opciones», al final) o el Word.</div>
+<form id="form" onsubmit="return false" autocomplete="off"></form>
+<h3>Antes de entregar, revisá</h3>
+<ul class="self" id="self"></ul>
+</section>
+
+<section id="entrega">
+<h2>📧 Entregar por mail</h2>
+<div id="prog"></div>
+<ol class="pasos">
+<li><h3>Revisá</h3><p>Completá los campos obligatorios y la lista «Antes de entregar». Para descargar hace falta el curso y quién coordina.</p></li>
+<li><h3>Descargá</h3><p>Se baja un archivo de Word con tus respuestas. Queda en la carpeta <b>Descargas</b>.</p>
+<button type="button" id="bDocx">⬇️ Descargar mi entrega (Word)</button></li>
+<li><h3>Enviá</h3><p>Mandalo a <span class="mail" id="mailTo"></span>. Los botones abren un mail con el destinatario, el asunto y el mensaje ya escritos: <b>solo tenés que adjuntar el archivo con el clip 📎</b> y enviar.</p>
+<p>Si hay <strong>capturas o el archivo del proyecto</strong> (por ejemplo, el .sb3 de Scratch), adjuntalos también.</p>
+<button type="button" id="bShare" hidden>📤 Compartir el archivo</button>
+<a class="btn" id="bGmail" href="#" target="_blank" rel="noopener">✉️ Abrir Gmail</a>
+<a class="btn alt" id="bMail" href="#">Abrir mi correo</a>
+<button type="button" class="alt" id="bCopy">📋 Copiar los datos del mail</button>
+<p class="help">Asunto: <code id="subj"></code></p></li>
+</ol>
+<p id="msg" role="status" aria-live="polite"></p>
+<details class="more"><summary>Más opciones: apunte completo, texto, imprimir y respaldo</summary>
+<p class="help">El <b>apunte completo</b> incluye la teoría y tus respuestas, para estudiar. La <b>copia de respaldo</b> sirve para seguir en otra computadora.</p>
+<button type="button" class="alt" id="bApunte">📘 Apunte completo (Word)</button>
+<button type="button" class="alt" id="bTxt">📄 Texto (.txt)</button>
+<button type="button" class="alt" id="bPrint">🖨️ Imprimir o guardar en PDF</button><br>
+<button type="button" class="alt" id="bBackup">💾 Descargar copia de respaldo</button>
+<label class="btn alt file" for="fRestore" style="margin:4px 6px 4px 0;font-weight:650">📂 Recuperar una copia<input type="file" id="fRestore" accept=".json,application/json"></label>
+<button type="button" class="danger" id="bClear">Borrar todo y empezar de nuevo</button>
+</details>
+</section>
+
+<nav class="pie-nav" aria-label="Navegación entre fases"><a class="btn alt" href="fase2.html">← Fase 2</a><a class="btn" href="fase4.html">Fase 4 →</a></nav>
+</main>
+<footer><p data-c="{institucion} · {nivel} · {anio}">Instituto Nuestra Señora del Carmen</p>
+<p>Diseñado por <b data-c="{docente}">Esp. Ing. Astri Edith Andrada Tivani</b> · Consultas: <span data-c="{email}">astriandrada@gmail.com</span></p>
+<p data-c="Material de uso exclusivo institucional · © {ciclo}">Material de uso exclusivo institucional · © 2027</p></footer>
+<script src="config.js"></script>
+<script>(function(){var r=document.documentElement,b=document.getElementById('theme');if(!b)return;
+function cur(){return r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function lab(){b.textContent=cur()==='dark'?'☀️ Modo claro':'🌙 Modo oscuro'}
+lab();b.onclick=function(){var d=cur()==='dark'?'light':'dark';r.dataset.theme=d;try{localStorage.setItem('psentido_tema',d)}catch(e){}lab()}})();</script>
+<script>window.PAGE={"fase": 3, "doc": "Prototipado y prueba", "individual": false, "blocks": [{"t": "h2", "id": "s0", "x": "Para empezar"}, {"t": "note", "x": "**En esta fase vas a aprender a:**\n• Usar variables y constantes con nombres claros.\n• Dividir una solución en módulos (funciones) y usar eventos.\n• Construir un prototipo funcional en Scratch, Arduino o un simulador.\n• Diseñar casos de prueba, depurar errores y optimizar.\n• Usar la IA de forma ética y responsable, y preparar la presentación final (IPI).", "k": "goal"}, {"t": "note", "x": "Esta fase vale el **40 %** de la calificación del núcleo: se evalúa que la solución funcione, que use estructuras básicas de programación y que el equipo sepa mejorarla.", "k": "info"}, {"t": "ul", "i": ["Mantengan un **coordinador/a** y roles definidos. Pueden **rotar** los de la Fase 2.", "Cada integrante escribe la responsabilidad concreta que asume.", "Todos tienen que entender el proyecto completo: la presentación final es individual."]}, {"t": "h2", "id": "s1", "x": "1. Antes de prototipar: organizar la solución"}, {"t": "h3", "x": "1.1. Variables y constantes con nombres claros"}, {"t": "p", "x": "Una **variable** guarda un dato que puede cambiar (la lectura de un sensor, un contador). Una **constante** guarda un valor que no cambia mientras funciona el programa (un umbral, un tiempo de espera). Un buen nombre permite entender el programa sin preguntar."}, {"t": "table", "rows": [["Nombre poco claro", "Nombre claro", "Qué guarda"], ["x", "nivel_luz", "La lectura del sensor de luz"], ["a", "distancia_cm", "La distancia medida, en centímetros"], ["t", "tiempo_espera", "Los segundos que la luz queda encendida"], ["c", "turno_actual", "El número de turno que se muestra"]]}, {"t": "ul", "i": ["Usen palabras que digan **qué es** el dato, sin espacios ni tildes: nivel_luz.", "Escriban siempre el mismo nombre para el mismo dato.", "Los números fijos (como 400 o 10) van en una constante con nombre, por ejemplo umbral_luz. Así, si hay que cambiarlos, se cambian en un solo lugar."]}, {"t": "h3", "x": "1.2. Modularidad: dividir en partes"}, {"t": "p", "x": "Un **módulo** (o **función**) es una parte del programa que hace **una sola tarea** y tiene nombre propio. Permite probar cada parte por separado y encontrar errores más rápido. En Scratch son los bloques propios («Crear un bloque»); en Arduino y en PSeInt, las funciones."}, {"t": "code", "x": "Funcion luz <- medir_luz\n    Leer luz                 // sensor de luz (LDR)\nFinFuncion\n\nFuncion hay <- detectar_presencia\n    Leer hay                 // sensor de movimiento (PIR)\nFinFuncion\n\nFuncion encender_luz(segundos)\n    Encender tira_led\n    Esperar segundos Segundos\n    Apagar tira_led\nFinFuncion\n\nAlgoritmo LuzPasillo\n    umbral_luz <- 400        // constante\n    tiempo_espera <- 10      // constante\n    Mientras Verdadero Hacer\n        Si detectar_presencia() Y medir_luz() < umbral_luz Entonces\n            encender_luz(tiempo_espera)\n        FinSi\n    FinMientras\nFinAlgoritmo", "cap": "La luz del pasillo dividida en módulos:"}, {"t": "h3", "x": "1.3. Eventos"}, {"t": "p", "x": "Un **evento** es algo que ocurre y hace que el programa reaccione: presionar un botón, detectar una señal, recibir un dato. El programa **espera** el evento y entonces actúa."}, {"t": "code", "x": "// Sistema de turnos para la biblioteca\nturno_actual <- 0\n\nCuando se presiona boton_turno:\n    turno_actual <- turno_actual + 1\n    Escribir \"Turno: \", turno_actual      // en la pantalla LCD\n    Encender led_aviso durante 1 segundo", "cap": "Ejemplo de evento:"}, {"t": "note", "x": "PSeInt no tiene eventos. En **Scratch** se usan bloques como «al presionar la tecla…» o «al hacer clic en este objeto». En **Arduino** se lee el estado del botón dentro del bucle principal.", "k": "info"}, {"t": "h2", "id": "s2", "x": "2. El prototipo"}, {"t": "p", "x": "Un **prototipo** es una primera versión que funciona, aunque sea simple: un programa, una simulación o un dispositivo. Pueden usar **Scratch**, **Arduino** con un **simulador** en línea (Wokwi o Tinkercad) u otra herramienta acordada con la docente."}, {"t": "ul", "i": ["Empiecen por una **versión mínima** que cumpla lo esencial y mejórenla de a poco.", "Construyan **módulo por módulo** y prueben cada uno antes de seguir.", "Respeten el diseño de la Fase 2. Si lo cambian, anoten qué cambió y por qué.", "Guarden el proyecto y su enlace (o capturas) como evidencia."]}, {"t": "h2", "id": "s3", "x": "3. Probar, depurar y mejorar"}, {"t": "table", "rows": [["Paso", "Qué es"], ["**Testeo**", "Ejecutar el prototipo para verificar que hace lo que se esperaba."], ["**Depuración**", "Encontrar la causa de un error y corregirla (en inglés, *debugging*)."], ["**Optimización**", "Mejorar algo que ya funciona: que sea más rápido, más claro o gaste menos energía."]]}, {"t": "h3", "x": "Casos de prueba"}, {"t": "p", "x": "Un **caso de prueba** es una situación concreta que se prueba, con el resultado que se espera. Prueben siempre tres tipos de casos:"}, {"t": "ul", "i": ["**Normal:** la situación de todos los días (una persona pasa de noche).", "**Límite:** el valor justo en el borde de la condición (el sensor marca exactamente 400).", "**Raro:** algo inesperado (pasan dos personas seguidas, se tapa el sensor)."]}, {"t": "table", "rows": [["Prueba", "Tipo", "Qué esperábamos", "Qué pasó", "Decisión"], ["1. Persona con poca luz", "Normal", "La luz se enciende", "Se encendió", "Funciona"], ["2. Persona con mucha luz", "Normal", "La luz no se enciende", "Se encendió igual", "Error: revisar umbral_luz"], ["3. Luz justo en 400", "Límite", "La luz no se enciende (400 no es menor que 400)", "No se encendió", "Funciona"]]}, {"t": "note", "x": "**Ejemplo de registro de un error.** El sensor marcaba mucha luz y la luz se encendía igual. **Causa:** umbral_luz estaba en 800 y no en 400. **Mejora:** se cambió a 400 y se repitió la prueba 2, que dio el resultado esperado. Cada equipo tiene que encontrar **al menos un error o una mejora** y corregirlo.", "k": ""}, {"t": "h2", "id": "s4", "x": "4. La IA como apoyo: uso ético y responsable"}, {"t": "ul", "i": ["**Verificar:** una respuesta de la IA puede estar equivocada. Pruébenla en el prototipo antes de aceptarla.", "**No depender:** la IA sugiere, el equipo decide. Cada decisión tiene que poder justificarse.", "**Entender lo que usan:** si no pueden explicar un código o una idea, no la incorporen.", "**Cuidar los datos:** no escriban nombres completos, datos personales ni información privada.", "**Decir cuándo se usó:** todo uso de IA queda registrado en la bitácora."]}, {"t": "p", "x": "**Ejemplo de prompt R.C.I.F. para depurar:** «Actuá como tutor de programación [R]. Mi programa de turnos suma 2 en lugar de 1 cada vez que presiono el botón [C]. Te paso mi lógica: (pegar). Explicame dónde puede estar el error, sin darme el programa resuelto [I]. Respondé en pasos cortos [F].»"}, {"t": "note", "x": "En la bitácora de esta fase agreguen siempre una columna nueva: **¿cómo comprobamos que la respuesta era correcta?**", "k": ""}, {"t": "h2", "id": "s5", "x": "5. La presentación final (IPI)"}, {"t": "p", "x": "La **Instancia de Producción Individual (IPI)** vale el **30 %** de la calificación. Es una **presentación oral** en el aula en la que **cada estudiante** explica:"}, {"t": "ol", "i": ["**El problema** que abordó el equipo y a quiénes afecta.", "**La solución** desarrollada y por qué es viable.", "**Cómo funciona el prototipo:** entradas, módulos, decisiones y salidas.", "**Cómo se usó la IA:** qué preguntaron, qué respondió y qué decidió el equipo."]}, {"t": "ul", "i": ["Se valora que puedan **fundamentar las decisiones** y contar el proceso, incluidos los errores y las mejoras.", "Cada integrante tiene que poder explicar todo el proyecto, no solo su parte.", "Si a alguien se le dificulta exponer oralmente, la docente puede indicar una modalidad escrita."]}, {"t": "note", "x": "Antes de la IPI, completen la **Fase 4 · Revisión y plan de mejora** para corregir lo que falte.", "k": "info"}, {"t": "h2", "id": "s6", "x": "6. Conceptos clave"}, {"t": "fichas", "i": [["Prototipo", "Una primera versión que funciona de la solución.", "Para probar la idea antes de hacer la versión final.", "Un sistema de turnos en Scratch."], ["Constante", "Un valor con nombre que no cambia mientras funciona el programa.", "Para cambiar un número en un solo lugar y que el programa se entienda.", "umbral_luz <- 400"], ["Módulo o función", "Una parte del programa que hace una sola tarea y tiene nombre.", "Para ordenar el programa, reutilizar partes y probarlas por separado.", "medir_luz()"], ["Evento", "Algo que ocurre y hace reaccionar al programa.", "Para que el sistema responda a las acciones de las personas.", "Presionar un botón."], ["Simulador", "Un programa que imita un circuito o un dispositivo en la pantalla.", "Para probar sin tener los componentes y sin riesgo de romperlos.", "Wokwi, Tinkercad"], ["Caso de prueba", "Una situación concreta que se prueba con un resultado esperado.", "Para comprobar que el prototipo funciona en todas las situaciones.", "Luz justo en 400."], ["Depuración", "Buscar la causa de un error y corregirla.", "Para que el prototipo haga lo que debe.", ""], ["Iteración", "Repetir el ciclo probar, corregir y volver a probar.", "Para mejorar la solución paso a paso.", ""], ["Optimización", "Mejorar algo que ya funciona.", "Para que sea más claro, rápido o eficiente.", "Ahorrar energía."], ["IPI", "La Instancia de Producción Individual: la presentación final de cada estudiante.", "Para mostrar lo que cada uno aprendió y puede explicar.", ""]]}, {"t": "h2", "id": "s7", "x": "7. Actividades"}, {"t": "h3", "x": "Actividad 1 · Organizar la solución"}, {"t": "p", "x": "Tomen el pseudocódigo de la Fase 2. Listen las **variables y constantes** con nombres claros y dividan la solución en **módulos**, indicando qué hace cada uno."}, {"t": "h3", "x": "Actividad 2 · Construir el prototipo"}, {"t": "p", "x": "Desarrollen el prototipo módulo por módulo. Incluyan al menos una **estructura de control** (condicional o bucle) y, si corresponde, un **evento**."}, {"t": "h3", "x": "Actividad 3 · Probar, depurar y mejorar"}, {"t": "p", "x": "Registren al menos **tres casos de prueba** (normal, límite y raro). Encuentren **al menos un error o mejora**, corríjanlo y vuelvan a probar."}, {"t": "h3", "x": "Actividad 4 · Preparar la IPI"}, {"t": "p", "x": "Completen el guion de los cuatro puntos y ensayen la presentación."}], "form": [{"g": "Equipo y roles"}, {"row": [{"f": "curso", "l": "Curso", "type": "curso", "req": true}, {"f": "coord", "l": "Coordinador/a de la Fase 3", "req": true}]}, {"team": 5}, {"g": "Actividad 1 · Organizar la solución"}, {"f": "vars", "l": "Variables y constantes (nombre → qué guarda)", "type": "area", "rows": 4, "req": true, "ph": "nivel_luz → lectura del sensor de luz\numbral_luz → 400, valor a partir del cual se considera oscuro"}, {"f": "mods", "l": "Módulos en que dividimos la solución (nombre → qué hace)", "type": "area", "rows": 4, "req": true}, {"g": "Actividad 2 · Prototipo"}, {"row": [{"f": "herr", "l": "Herramienta", "req": true, "ph": "Scratch, Arduino en Wokwi, Tinkercad…"}, {"f": "link", "l": "Enlace al proyecto (si está en línea)", "ph": "https://…"}]}, {"f": "func", "l": "¿Cómo funciona nuestro prototipo? (entradas, proceso y salidas)", "type": "area", "rows": 3, "req": true}, {"f": "cambios", "l": "Cambios respecto del diseño de la Fase 2 y por qué los hicimos", "type": "area", "rows": 2}, {"rep": "pru", "l": "Actividad 3 · Registro de pruebas", "title": "Prueba", "add": "+ Agregar prueba", "min": 3, "d": "Al menos tres casos: uno normal, uno límite y uno raro.", "cols": [["Caso que probamos", "in"], ["Tipo (normal, límite o raro)", "in"], ["Qué esperábamos", "area"], ["Qué pasó", "area"], ["Decisión", "in"]]}, {"g": "Error o mejora"}, {"f": "err", "l": "Error o mejora que identificamos", "type": "area", "rows": 2, "req": true}, {"f": "causa", "l": "¿Por qué ocurría? (causa)", "type": "area", "rows": 2, "req": true}, {"f": "mejora", "l": "Modificación que hicimos y resultado al volver a probar", "type": "area", "rows": 2, "req": true}, {"rep": "bit", "l": "Bitácora de uso de IA (continúa la de la Fase 2)", "title": "Registro", "add": "+ Agregar registro", "min": 1, "cols": [["Fecha", "in"], ["Integrante a cargo", "in"], ["Herramienta de IA usada", "in"], ["Prompt enviado (texto exacto)", "area"], ["Respuesta de la IA (resumen)", "area"], ["¿Cómo comprobamos que la respuesta era correcta?", "area"], ["Decisión del equipo", "area"]]}, {"g": "Actividad 4 · Guion de la IPI"}, {"f": "ipi1", "l": "1. El problema que abordamos y a quiénes afecta", "type": "area", "rows": 2, "req": true}, {"f": "ipi2", "l": "2. La solución que desarrollamos y por qué es viable", "type": "area", "rows": 2, "req": true}, {"f": "ipi3", "l": "3. Cómo funciona el prototipo", "type": "area", "rows": 2, "req": true}, {"f": "ipi4", "l": "4. Cómo usamos la IA durante el proceso", "type": "area", "rows": 2, "req": true}, {"f": "cumpl", "l": "Cumplimiento de tareas del equipo (qué hizo y entregó cada integrante)", "type": "area", "rows": 3, "req": true}], "self": ["Las variables y constantes tienen nombres claros.", "La solución está dividida en módulos.", "El prototipo funciona y usa al menos un condicional o un bucle.", "Registramos al menos tres pruebas (normal, límite y raro).", "Encontramos y corregimos al menos un error o mejora.", "La bitácora dice cómo comprobamos cada respuesta de la IA.", "Cada integrante puede explicar los cuatro puntos de la IPI."], "roles": ["Coordinador/a", "Responsable de diseño lógico", "Responsable de IA y bitácora", "Responsable de documentación", "Responsable de pruebas y materiales", "Responsable de programación"]};</script>
+<script>/* Motor común de los cuadernillos «Proyectos con sentido».
+   Lee la configuración de config.js (si existe) y la página de window.PAGE. */
+(function(){
+"use strict";
+const DEF={institucion:'Instituto Nuestra Señora del Carmen',titulo:'Soluciones con sentido: innovación para mi comunidad',nucleo:'4',materia:'Educación Tecnológica',anio:'3.er año',cursos:'A y B',nivel:'Nivel Secundario',docente:'Esp. Ing. Astri Edith Andrada Tivani',email:'astriandrada@gmail.com',ciclo:'2027'};
+const CFG=Object.assign({},DEF,window.PROYECTO||{});
+const P=window.PAGE;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fill=s=>String(s).replace(/\{(\w+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(CFG,k)?CFG[k]:m);
+const md=s=>esc(fill(s)).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const plain=s=>fill(s).replace(/\*\*/g,'');
+const hoy=()=>new Date().toLocaleDateString('es-AR');
+
+/* ---------- textos fijos de la página ---------- */
+document.querySelectorAll('[data-c]').forEach(e=>{e.textContent=fill(e.getAttribute('data-c'))});
+document.title=plain(P.doc)+' · '+plain(CFG.titulo);
+
+/* ---------- contenido teórico ---------- */
+const block=b=>{
+  switch(b.t){
+    case 'h3':return `<h3>${md(b.x)}</h3>`;
+    case 'p':return `<p>${md(b.x)}</p>`;
+    case 'ul':return '<ul>'+b.i.map(i=>`<li>${md(i)}</li>`).join('')+'</ul>';
+    case 'ol':return '<ol>'+b.i.map(i=>`<li>${md(i)}</li>`).join('')+'</ol>';
+    case 'note':return `<div class="callout ${b.k||''}">${md(b.x)}</div>`;
+    case 'code':return (b.cap?`<p class="cap">${md(b.cap)}</p>`:'')+`<pre>${esc(fill(b.x))}</pre>`;
+    case 'table':return '<div class="tw"><table>'+b.rows.map((r,n)=>'<tr>'+r.map(c=>n?`<td>${md(c)}</td>`:`<th scope="col">${md(c)}</th>`).join('')+'</tr>').join('')+'</table></div>';
+    case 'compare':return `<div class="cmp"><div class="bad"><b>✗ ${md(b.bl||'Así no')}</b><p>${md(b.bad)}</p></div><div class="good"><b>✓ ${md(b.gl||'Así sí')}</b><p>${md(b.good)}</p></div></div>`;
+    case 'html':return b.x;
+    case 'fichas':return '<div class="fgrid">'+b.i.map(([t,q,u,e])=>`<div class="ficha"><h4>${md(t)}</h4><dl><dt>¿Qué es?</dt><dd>${md(q)}</dd><dt>¿Para qué sirve?</dt><dd>${md(u)}</dd>${e?`<dt>Ejemplo</dt><dd>${md(e)}</dd>`:''}</dl></div>`).join('')+'</div>';
+    default:return '';
+  }
+};
+(function(){
+  let h='',open=false;
+  for(const b of P.blocks){
+    if(b.t==='h2'){if(open)h+='</section>';h+=`<section id="${b.id}"><h2>${md(b.x)}</h2>`;open=true}
+    else h+=block(b);
+  }
+  if(open)h+='</section>';
+  $('content').innerHTML=h;
+})();
+
+/* ---------- estado guardado ---------- */
+const KEY=`psentido_n${CFG.nucleo}_${CFG.ciclo}_f${P.fase}`;
+let S={f:{},r:{},c:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')S={f:s.f||{},r:s.r||{},c:s.c||{}}}catch(e){}
+let saveOk=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveOk=true}catch(e){saveOk=false}stamp()};
+const stamp=()=>{const e=$('saved');if(e)e.textContent=saveOk?'✔ Guardado en este navegador':'⚠ No se pudo guardar en este navegador: descarguen una copia de respaldo seguido.'};
+
+/* ---------- formulario ---------- */
+const FIELDS=[],REQ=[];
+const fieldHTML=(id,label,o={})=>{
+  if(o.type==='curso'){const cs=String(CFG.cursos).split(/\s*(?:,|\sy\s|\/)\s*/).filter(Boolean);o=Object.assign({},o,{type:'select',opts:cs.map(c=>plain(CFG.anio)+' '+c).concat(['Otro'])})}
+  const v=S.f[id]||'';const ph=o.ph?` placeholder="${esc(fill(o.ph))}"`:'';const req=o.req?' <span class="req" title="Obligatorio">*</span>':'';
+  let ctl;
+  if(o.type==='area')ctl=`<textarea id="f_${id}" data-f="${id}" rows="${o.rows||3}"${o.mono?' class="mono" spellcheck="false"':''}${ph}>${esc(v)}</textarea>`;
+  else if(o.type==='select')ctl=`<select id="f_${id}" data-f="${id}"><option value="">— elegir —</option>${o.opts.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  else ctl=`<input id="f_${id}" data-f="${id}" value="${esc(v)}"${o.list?` list="${o.list}"`:''}${ph} autocomplete="off">`;
+  return `<label for="f_${id}">${md(label)}${req}</label>${o.h?`<p class="help">${md(o.h)}</p>`:''}${ctl}`;
+};
+const REPS={};
+const repHTML=(it)=>{
+  const rows=S.r[it.rep]||(S.r[it.rep]=[]);
+  while(rows.length<(it.min||1))rows.push(it.cols.map(()=>''));
+  return rows.map((row,n)=>`<div class="br"><div class="brh"><b>${esc(it.title||'Fila')} ${n+(it.start||1)}</b>${n>=(it.min||1)?`<button type="button" class="mini" data-del="${it.rep}" data-n="${n}">Quitar</button>`:''}</div>`+
+    it.cols.map(([l,t],k)=>{const id=`r_${it.rep}_${n}_${k}`,v=row[k]||'';return `<label for="${id}">${md(l)}</label>`+(t==='area'?`<textarea id="${id}" data-r="${it.rep}" data-n="${n}" data-k="${k}" rows="2">${esc(v)}</textarea>`:`<input id="${id}" data-r="${it.rep}" data-n="${n}" data-k="${k}" value="${esc(v)}" autocomplete="off">`)}).join('')+'</div>').join('');
+};
+let CHK=[];
+(function(){
+  let h='';
+  for(const it of P.form){
+    if(it.g){h+=`<h3>${md(it.g)}</h3>`+(it.d?`<p class="help">${md(it.d)}</p>`:'');continue}
+    if(it.row){h+='<div class="row">'+it.row.map(f=>{FIELDS.push(f);if(f.req)REQ.push(f);return `<div>${fieldHTML(f.f,f.l,f)}</div>`}).join('')+'</div>';continue}
+    if(it.f){FIELDS.push(it);if(it.req)REQ.push(it);h+=fieldHTML(it.f,it.l,it);continue}
+    if(it.team){
+      h+=`<datalist id="roles">${(P.roles||[]).map(r=>`<option value="${esc(r)}">`).join('')}</datalist>`;
+      for(let k=1;k<=it.team;k++){
+        const fs=[{f:`m${k}n`,l:'Nombre y apellido'},{f:`m${k}r`,l:'Rol',list:'roles'},{f:`m${k}t`,l:'Responsabilidad concreta que asume',type:'area',rows:2}];
+        if(k===1){fs[0].req=true;fs[0].l='Nombre y apellido';}
+        fs.forEach(f=>{f.team=k;FIELDS.push(f);if(f.req)REQ.push(Object.assign({},f,{l:'Integrante 1: nombre'}))});
+        h+=`<div class="br"><div class="brh"><b>Integrante ${k}</b>${k>1?'<small>(si corresponde)</small>':''}</div><div class="row"><div>${fieldHTML(fs[0].f,fs[0].l,fs[0])}</div><div>${fieldHTML(fs[1].f,fs[1].l,fs[1])}</div></div>${fieldHTML(fs[2].f,fs[2].l,fs[2])}</div>`;
+      }
+      continue}
+    if(it.rep){REPS[it.rep]=it;h+=`<h3>${md(it.l)}</h3>`+(it.d?`<p class="help">${md(it.d)}</p>`:'')+`<div id="rep_${it.rep}">${repHTML(it)}</div><button type="button" class="alt" data-add="${it.rep}">${esc(it.add||'+ Agregar fila')}</button>`;continue}
+    if(it.check){
+      CHK=[];let q=0;
+      h+=`<div id="tablero"></div>`+it.check.map(([t,items])=>`<h4 class="ct">${md(t)}</h4>`+items.map(x=>{const id='k'+(q++);CHK.push([t,x,id]);const v=S.f[id]||'';return `<div class="it"><label for="f_${id}" class="itl">${md(x)}</label><select id="f_${id}" data-f="${id}" class="st"><option value="">— marcar —</option>${['Listo','En proceso','Falta'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></div>`}).join('')).join('');
+      continue}
+  }
+  $('form').innerHTML=h;
+  $('self').innerHTML=(P.self||[]).map((x,i)=>`<li><label><input type="checkbox" data-c="${i}"${S.c[i]?' checked':''}> ${md(x)}</label></li>`).join('');
+})();
+const repaint=id=>{$('rep_'+id).innerHTML=repHTML(REPS[id])};
+const val=id=>(S.f[id]||'').trim();
+const filled=f=>val(f.f)!=='';
+function progress(){
+  const ok=REQ.filter(filled).length,n=REQ.length,pc=n?Math.round(ok/n*100):100;
+  const miss=REQ.filter(f=>!filled(f));
+  $('prog').innerHTML=`<div class="bar" aria-hidden="true"><div style="width:${pc}%"></div></div><p><b>${ok} de ${n}</b> campos obligatorios completos.${miss.length?` Faltan: ${miss.slice(0,4).map(f=>`<a href="#f_${f.f}">${esc(plain(f.l).split(/[:(?]/)[0].replace(/^¿/,'').trim()||plain(f.l))}</a>`).join(', ')}${miss.length>4?` y ${miss.length-4} más`:''}.`:' ¡Está todo completo!'}</p>`;
+  return miss;
+}
+function tablero(){
+  if(!CHK.length)return '';
+  const s=CHK.map(z=>S.f[z[2]]||''),n=s.length,l=s.filter(x=>x==='Listo').length,p=s.filter(x=>x==='En proceso').length,f=s.filter(x=>x==='Falta').length,pc=Math.round(100*l/n);
+  $('tablero').innerHTML=`<div class="bar big" aria-hidden="true"><div style="width:${pc}%"></div></div><p><b>${pc} % listo</b> · ${l} Listo · ${p} En proceso · ${f} Falta · ${n-l-p-f} sin marcar</p>`;
+  document.querySelectorAll('select.st').forEach(e=>{e.dataset.v=e.value});
+  return `${l} de ${n} ítems Listos (${pc} %) · En proceso: ${p} · Falta: ${f} · Sin marcar: ${n-l-p-f}`;
+}
+document.addEventListener('input',onEdit);document.addEventListener('change',onEdit);
+function onEdit(e){
+  const t=e.target;
+  if(t.dataset.f!==undefined&&t.closest('#form')){S.f[t.dataset.f]=t.value}
+  else if(t.dataset.r!==undefined){S.r[t.dataset.r][+t.dataset.n][+t.dataset.k]=t.value}
+  else if(t.dataset.c!==undefined&&t.type==='checkbox'){S.c[t.dataset.c]=t.checked}
+  else return;
+  save();progress();tablero();mailLinks();
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a){const it=REPS[a.dataset.add];S.r[it.rep].push(it.cols.map(()=>''));save();repaint(it.rep);const rows=$('rep_'+it.rep).querySelectorAll('.br');const last=rows[rows.length-1];if(last){const i=last.querySelector('input,textarea');if(i)i.focus()}return}
+  const d=e.target.closest('[data-del]');if(d){if(!confirm('¿Quitar esta fila? Se borra lo que tenga escrito.'))return;S.r[d.dataset.del].splice(+d.dataset.n,1);save();repaint(d.dataset.del)}
+});
+
+/* ---------- respuestas para exportar ---------- */
+function who(){return P.individual?val('nombre'):val('coord')}
+function teamNames(){const a=[];for(let k=1;k<=5;k++){const n=val('m'+k+'n');if(n)a.push(n)}return a}
+function answers(){
+  const o=[],g=v=>v||'(sin completar)';
+  for(const it of P.form){
+    if(it.g){o.push({h:plain(it.g)});continue}
+    const fs=it.row||(it.f?[it]:null);
+    if(fs){fs.forEach(f=>o.push({l:plain(f.l),v:g(val(f.f))}));continue}
+    if(it.team){for(let k=1;k<=it.team;k++){if(!val('m'+k+'n'))continue;o.push({h:'Integrante '+k});o.push({l:'Nombre y apellido',v:val('m'+k+'n')},{l:'Rol',v:g(val('m'+k+'r'))},{l:'Responsabilidad',v:g(val('m'+k+'t'))})}continue}
+    if(it.rep){(S.r[it.rep]||[]).forEach((row,n)=>{if(!row.some(x=>(x||'').trim()))return;o.push({h:plain(it.l)+' · '+(it.title||'Fila')+' '+(n+(it.start||1))});it.cols.forEach(([l],k)=>o.push({l:plain(l),v:g((row[k]||'').trim())}))});continue}
+    if(it.check){o.push({h:'Estado de avance'},{l:'Avance general',v:tablero()});let last='';CHK.forEach(([t,x,id])=>{if(t!==last){o.push({h:plain(t)});last=t}o.push({l:plain(x),v:S.f[id]||'(sin marcar)'})});continue}
+  }
+  if(P.self&&P.self.length){o.push({h:'Antes de entregar: autoevaluación'});P.self.forEach((x,i)=>o.push({l:plain(x),v:S.c[i]?'Sí':'Todavía no'}))}
+  return o;
+}
+const slug=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w ]/g,'').trim().replace(/\s+/g,'_').slice(0,40);
+function fname(ext,kind){
+  const c=slug(val('curso')),w=slug(who());
+  return `N${slug(CFG.nucleo)}_Fase${P.fase}_${kind==='apunte'?'Apunte':(P.individual?'':'Equipo_')}${[c,w].filter(Boolean).join('_')||'sin_nombre'}.${ext}`.replace(/__+/g,'_');
+}
+function headerLines(){
+  const L=[['Proyecto',plain(CFG.titulo)],['Fase',`${P.fase} · ${plain(P.doc)}`],['Institución',plain(CFG.institucion)],['Espacio curricular',`${plain(CFG.materia)} · Núcleo ${plain(CFG.nucleo)}`],['Curso',val('curso')||'(sin completar)']];
+  if(P.individual)L.push(['Estudiante',val('nombre')||'(sin completar)']);
+  else{L.push(['Coordinador/a',val('coord')||'(sin completar)']);const t=teamNames();if(t.length)L.push(['Integrantes',t.join(', ')])}
+  L.push(['Fecha',hoy()]);return L;
+}
+
+/* ---------- texto (.txt) ---------- */
+function toTxt(withTheory){
+  let o=plain(CFG.titulo).toUpperCase()+'\n'+'='.repeat(50)+'\n';
+  headerLines().forEach(([k,v])=>o+=k+': '+v+'\n');
+  if(withTheory){o+='\n';for(const b of P.blocks){
+    if(b.t==='h2')o+='\n\n'+plain(b.x).toUpperCase()+'\n';else if(b.t==='h3')o+='\n'+plain(b.x)+'\n';
+    else if(b.t==='p'||b.t==='note')o+=plain(b.x)+'\n';else if(b.t==='code')o+=fill(b.x)+'\n';
+    else if(b.t==='ul')o+=b.i.map(i=>'  • '+plain(i)).join('\n')+'\n';else if(b.t==='ol')o+=b.i.map((i,n)=>`  ${n+1}. `+plain(i)).join('\n')+'\n';
+    else if(b.t==='table')o+=b.rows.map(r=>'  '+r.map(plain).join(' | ')).join('\n')+'\n';
+    else if(b.t==='compare')o+='  ✗ '+plain(b.bad)+'\n  ✓ '+plain(b.good)+'\n';
+    else if(b.t==='fichas')o+=b.i.map(([t,q,u,e])=>`  • ${plain(t)}: ${plain(q)} Sirve ${plain(u).replace(/^Para /,'para ')}`).join('\n')+'\n';
+    else if(b.t==='html'&&b.alt)o+=plain(b.alt)+'\n';}}
+  o+='\n\n'+(P.individual?'MI TRABAJO':'TRABAJO DEL EQUIPO')+'\n'+'='.repeat(50)+'\n';
+  answers().forEach(a=>{o+=a.h?'\n## '+a.h+'\n':'\n'+a.l+':\n'+a.v+'\n'});
+  return o;
+}
+
+/* ---------- Word (.docx) sin librerías ---------- */
+const X=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function runs(s,o={}){
+  const font=o.mono?'Courier New':'Calibri';
+  return String(s).split(/\*\*/).map((t,i)=>{if(!t)return '';
+    const pr=`<w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/>${(i%2||o.b)?'<w:b/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}<w:sz w:val="${o.sz||22}"/></w:rPr>`;
+    return t.split('\n').map((ln,j)=>`<w:r>${pr}${j?'<w:br/>':''}<w:t xml:space="preserve">${X(o.mono?ln.replace(/ /g,' '):ln)}</w:t></w:r>`).join('');
+  }).join('');
+}
+function para(s,o={}){const ind=o.ind?`<w:ind w:left="${o.ind}" w:hanging="${o.hang||0}"/>`:'';const shd=o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:'';return `<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}<w:spacing w:before="${o.bf||0}" w:after="${o.af==null?120:o.af}"/>${ind}${shd}</w:pPr>${runs(s,o)}</w:p>`}
+function tbl(rows,widths){
+  const bd=['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:color="999999"/>`).join('');
+  return `<w:tbl><w:tblPr><w:tblW w:w="${widths.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders></w:tblPr><w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`+
+    rows.map((r,m)=>'<w:tr>'+r.map((c,j)=>`<w:tc><w:tcPr><w:tcW w:w="${widths[j]}" w:type="dxa"/>${(m===0||(j===0&&r.length===2))?'<w:shd w:val="clear" w:color="auto" w:fill="E8F0FE"/>':''}</w:tcPr>${para(c,{sz:20,b:m===0,af:40})}</w:tc>`).join('')+'</w:tr>').join('')+'</w:tbl>'+para('',{af:60});
+}
+function docxBody(withTheory){
+  const A='1F4FA3',B='2B6CB0';
+  let b=para(plain(CFG.titulo),{sz:20,c:'666666',af:40})+para(`Fase ${P.fase} · ${plain(P.doc)}`,{b:1,sz:34,c:A,af:160});
+  b+=tbl(headerLines(),[2600,6400]);
+  if(withTheory)for(const k of P.blocks){
+    if(k.t==='h2')b+=para(plain(k.x),{b:1,sz:30,c:A,bf:260,af:100,keep:1});
+    else if(k.t==='h3')b+=para(plain(k.x),{b:1,sz:25,c:B,bf:160,af:80,keep:1});
+    else if(k.t==='p')b+=para(fill(k.x));
+    else if(k.t==='note')b+=para(fill(k.x),{fill:'E8F0FE',ind:200});
+    else if(k.t==='code')b+=(k.cap?para(fill(k.cap),{b:1}):'')+fill(k.x).split('\n').map(l=>para(l||' ',{mono:1,sz:18,af:0,fill:'F2F4F8'})).join('')+para('',{af:60});
+    else if(k.t==='ul')k.i.forEach(i=>b+=para('•  '+fill(i),{ind:560,hang:280,af:60}));
+    else if(k.t==='ol')k.i.forEach((i,n)=>b+=para(`${n+1}.  `+fill(i),{ind:560,hang:280,af:60}));
+    else if(k.t==='table'){const n=k.rows[0].length,w=Math.floor(9000/n);b+=tbl(k.rows.map(r=>r.map(fill)),k.rows[0].map(()=>w))}
+    else if(k.t==='compare')b+=para('✗ '+fill(k.bad),{c:'B42318',ind:200})+para('✓ '+fill(k.good),{c:'1A7F4B',ind:200});
+    else if(k.t==='fichas')k.i.forEach(([t,q,u,e])=>{b+=para('**'+fill(t)+'.** '+fill(q)+' '+fill(u)+(e?' Ejemplo: '+fill(e):''),{ind:280,af:80})});
+    else if(k.t==='html'&&k.alt)b+=para(fill(k.alt),{c:'555555'});
+  }
+  b+=para(P.individual?'Mi trabajo':'Trabajo del equipo',{b:1,sz:30,c:A,bf:300,af:100,keep:1});
+  answers().forEach(a=>{
+    if(a.h)b+=para(a.h,{b:1,sz:25,c:B,bf:200,af:60,keep:1});
+    else b+=para('**'+a.l+'**',{af:20,keep:1})+para(a.v,{c:a.v.startsWith('(sin')||a.v==='Todavía no'?'888888':'000000',mono:/pseudoc/i.test(a.l),sz:/pseudoc/i.test(a.l)?20:22});
+  });
+  return b+para('Documento generado el '+hoy()+' · '+plain(CFG.institucion),{sz:18,c:'888888',bf:240});
+}
+function crc(b){let t=crc.t;if(!t){t=crc.t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}let r=-1;for(let i=0;i<b.length;i++)r=t[(r^b[i])&255]^(r>>>8);return(r^-1)>>>0}
+function zip(files){
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  for(const[name,str]of files){
+    const nb=enc.encode(name),d=enc.encode(str),c=crc(d);
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(12,0x21,true);lh.setUint32(14,c,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(lh.buffer),nb,d);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);ch.setUint32(16,c,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+    cd.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+d.length;
+  }
+  const cdl=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function toDocx(withTheory){
+  const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  return zip([
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/document.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document '+W+'><w:body>'+docxBody(withTheory)+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>']
+  ]);
+}
+
+/* ---------- mensajes ---------- */
+function say(t,err){const m=$('msg');m.textContent=t;m.className=err?'err':''}
+function needId(){
+  const miss=[];if(!val('curso'))miss.push('curso');if(!who())miss.push(P.individual?'nombre y apellido':'coordinador/a');
+  if(miss.length){say('Antes de descargar, completen: '+miss.join(' y ')+'.',1);const f=$(P.individual&&!val('nombre')?'f_nombre':!val('curso')?'f_curso':'f_coord');if(f){f.focus();f.scrollIntoView({block:'center'})}return false}
+  return true;
+}
+function download(name,data){
+  const blob=data instanceof Blob?data:new Blob([data],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function getDocx(){
+  if(!needId())return false;
+  const miss=progress();download(fname('docx'),toDocx(false));
+  say(miss.length?`✔ Se descargó ${fname('docx')}. Ojo: faltan ${miss.length} campos obligatorios; completalos antes de enviarlo.`:`✔ Se descargó ${fname('docx')}. Ahora envialo por mail (paso 3).`,false);
+  return true;
+}
+
+/* ---------- mail ---------- */
+function subject(){return `${plain(CFG.titulo).split(':')[0]} · Núcleo ${plain(CFG.nucleo)} · Fase ${P.fase} · ${val('curso')||'curso'} · ${P.individual?(val('nombre')||'nombre'):'Equipo de '+(val('coord')||'…')}`}
+function body(){
+  const t=teamNames();
+  return `Hola, profe:\n\nLe envío la Fase ${P.fase} (${plain(P.doc)})${P.individual?'':' de nuestro equipo'}.\n\nCurso: ${val('curso')||'—'}\n`+
+    (P.individual?`Estudiante: ${val('nombre')||'—'}\n`:`Coordinador/a: ${val('coord')||'—'}\nIntegrantes: ${t.join(', ')||'—'}\n`)+
+    `Archivo adjunto: ${fname('docx')}\n\nSaludos.`;
+}
+function mailLinks(){
+  const e=encodeURIComponent;
+  const g=$('bGmail'),m=$('bMail');
+  if(g)g.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${e(CFG.email)}&su=${e(subject())}&body=${e(body())}`;
+  if(m)m.href=`mailto:${CFG.email}?subject=${e(subject())}&body=${e(body())}`;
+  const s=$('subj');if(s)s.textContent=subject();
+}
+async function share(){
+  if(!needId())return;
+  const file=new File([toDocx(false)],fname('docx'),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  try{await navigator.share({files:[file],title:subject(),text:body()});say('✔ Listo. Si elegiste el mail, revisá que la dirección sea '+CFG.email+'.')}
+  catch(err){if(err&&err.name!=='AbortError')say('No se pudo compartir desde este dispositivo. Usá «Abrir Gmail» o «Abrir mi correo».',1)}
+}
+async function copyMail(){
+  const t=`Para: ${CFG.email}\nAsunto: ${subject()}\n\n${body()}`;
+  try{await navigator.clipboard.writeText(t);say('✔ Se copió el texto del mail. Pegalo en tu correo y adjuntá el archivo.')}
+  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');say('✔ Se copió el texto del mail.')}catch(x){say('No se pudo copiar. Escribí a '+CFG.email,1)}ta.remove()}
+}
+
+/* ---------- respaldo ---------- */
+function backup(){download(fname('json').replace('.json','_respaldo.json'),JSON.stringify({app:'proyectos-con-sentido',nucleo:CFG.nucleo,fase:P.fase,fecha:new Date().toISOString(),datos:S},null,1));say('✔ Copia de respaldo descargada. Con «Recuperar una copia» la abrís en otra computadora.')}
+function restore(file){
+  const r=new FileReader();
+  r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!=='proyectos-con-sentido'||!j.datos)throw 0;
+    if(String(j.fase)!==String(P.fase)&&!confirm(`Esta copia es de la Fase ${j.fase} y estás en la Fase ${P.fase}. ¿Cargarla igual?`))return;
+    if(!confirm('Se va a reemplazar lo que hay escrito en esta página por la copia. ¿Continuar?'))return;
+    S={f:j.datos.f||{},r:j.datos.r||{},c:j.datos.c||{}};save();location.reload()}
+    catch(e){say('Ese archivo no es una copia de respaldo válida de estos cuadernillos.',1)}};
+  r.readAsText(file);
+}
+
+/* ---------- impresión ---------- */
+function cleanPrint(){document.querySelectorAll('.pv').forEach(d=>d.remove())}
+function prepPrint(){cleanPrint();document.querySelectorAll('#form input,#form textarea,#form select').forEach(e=>{const d=document.createElement('div');d.className='pv';d.textContent=e.value.trim()?e.value:' ';e.insertAdjacentElement('afterend',d)})}
+window.addEventListener('beforeprint',prepPrint);window.addEventListener('afterprint',cleanPrint);
+
+/* ---------- botones ---------- */
+$('bDocx').onclick=getDocx;
+$('bApunte').onclick=()=>{if(!needId())return;download(fname('docx','apunte'),toDocx(true));say('✔ Se descargó el apunte completo con tu trabajo.')};
+$('bTxt').onclick=()=>{if(!needId())return;download(fname('txt'),toTxt(true));say('✔ Se descargó el archivo de texto.')};
+$('bPrint').onclick=()=>{try{prepPrint();window.print()}catch(e){say('Imprimir no está disponible en esta vista.',1)}};
+$('bBackup').onclick=backup;
+$('fRestore').onchange=e=>{if(e.target.files[0])restore(e.target.files[0]);e.target.value=''};
+$('bClear').onclick=()=>{if(!confirm('¿Borrar todo lo escrito en esta fase? Esta acción no se puede deshacer.'))return;S={f:{},r:{},c:{}};save();location.reload()};
+$('bCopy').onclick=copyMail;
+$('mailTo').textContent=CFG.email;
+try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.docx',{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})]})){$('bShare').hidden=false;$('bShare').onclick=share}}catch(e){}
+['bGmail','bMail'].forEach(id=>$(id).addEventListener('click',e=>{if(!val('curso')||!who()){e.preventDefault();needId()}}));
+progress();tablero();mailLinks();stamp();
+})();
+</script>
+</body>
+</html>
