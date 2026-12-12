@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%236b4a2f%27/%3E%3Ccircle cx=%275.5%27 cy=%279%27 r=%272%27 fill=%27%23c8ff7a%27/%3E%3Ccircle cx=%2710.5%27 cy=%279%27 r=%272%27 fill=%27%23c8ff7a%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuco y la caja negra · Núcleo 1</title>
+<meta name="description" content="Espacio de apoyo del Núcleo 1: tecnología, inteligencia artificial y ciudadanía crítica.">
+<script>try{var t=localStorage.getItem('psentido_tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>:root{color-scheme:light dark;
+--bg:light-dark(#f6f7fb,#11151c);--card:light-dark(#fff,#1a2029);--card2:light-dark(#eef2fb,#232b37);
+--ink:light-dark(#1d2433,#e6e9ef);--mute:light-dark(#566074,#a9b1bf);--line:light-dark(#d9deea,#334050);
+--acc:light-dark(#1f4fa3,#8fb3ff);--acc2:light-dark(#0f7b6c,#5fd3bf);--accbg:light-dark(#e8f0fe,#1d2a44);
+--ok:light-dark(#1a7f4b,#5fd38f);--okbg:light-dark(#e7f6ee,#16301f);--bad:light-dark(#b42318,#ff8b80);--badbg:light-dark(#fdecea,#3a1d1b);
+--warn:light-dark(#8a5a00,#ffcf66);--warnbg:light-dark(#fff5e0,#352a12);
+--r:14px;--sh:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+.top{background:linear-gradient(120deg,#1f4fa3,#0f7b6c);color:#fff;padding:14px 18px 16px}
+.top .inst{font-size:.82rem;opacity:.9;margin:0;letter-spacing:.02em}
+.top .tit{font-size:1.08rem;font-weight:700;margin:2px 0 0}
+.steps{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:6px 10px;overflow-x:auto;scrollbar-width:thin}
+.steps a{white-space:nowrap;text-decoration:none;color:var(--mute);font-weight:600;font-size:.9rem;padding:7px 11px;border-radius:999px}
+.steps a:hover{background:var(--card2)}
+.steps a[aria-current=page]{background:var(--acc);color:light-dark(#fff,#0b1220)}
+.steps .sp{flex:1}
+.steps a.hub{color:var(--acc);border:1px solid var(--line);margin-right:6px}
+.theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 10px;font-size:.85rem;cursor:pointer;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:18px 16px 40px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;box-shadow:var(--sh);margin-bottom:18px}
+.kicker{display:inline-block;background:var(--accbg);color:var(--acc);font-weight:700;font-size:.82rem;border-radius:999px;padding:3px 12px;margin:0 0 8px}
+h1{font-size:clamp(1.5rem,4.5vw,2.05rem);line-height:1.2;margin:.1em 0 .35em}
+.lead{font-size:1.06rem;color:var(--mute);margin:0 0 12px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;text-decoration:none;font-size:.88rem;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--ink);background:var(--card2)}
+.toc a.hl{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1220)}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 22px 18px;margin:0 0 18px;box-shadow:var(--sh)}
+h2{font-size:1.38rem;line-height:1.25;margin:18px 0 10px;color:var(--acc)}
+h3{font-size:1.12rem;margin:20px 0 6px}
+h4{margin:0 0 4px}
+p{margin:.45em 0 .8em}
+ul,ol{padding-left:1.4em;margin:.3em 0 .9em}li{margin:.25em 0}
+strong{font-weight:700}
+.callout{border-left:5px solid var(--acc);background:var(--accbg);padding:12px 15px;border-radius:0 10px 10px 0;margin:12px 0;white-space:pre-line}
+.callout.warn{border-color:var(--warn);background:var(--warnbg)}
+.callout.goal{border-color:var(--acc2);background:light-dark(#e6f6f3,#15302c)}
+.callout.info{border-color:var(--acc2)}
+pre{background:light-dark(#f2f4f8,#0c1016);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:14.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;margin:6px 0 12px;tab-size:4}
+.cap{font-weight:700;margin-bottom:2px}
+.tw{overflow-x:auto;margin:8px 0 14px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:700}
+tr:last-child td{border-bottom:0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.cmp>div{border-radius:10px;padding:10px 13px}
+.cmp .bad{background:var(--badbg);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.cmp .good{background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.cmp .bad b{color:var(--bad)}.cmp .good b{color:var(--ok)}
+.cmp p{margin:.3em 0 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin:8px 0 12px}
+.ficha{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--card2)}
+.ficha h4{color:var(--acc);font-size:1.02rem}
+.ficha dl{margin:0;font-size:.93rem}.ficha dt{font-weight:700;color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;margin-top:6px}.ficha dd{margin:0}
+.sym{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.sym figure{margin:0;text-align:center;font-size:.85rem}
+.sym svg{width:100%;max-width:140px;height:auto}
+svg .sh{fill:var(--accbg);stroke:var(--ink);stroke-width:1.6}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif;text-anchor:middle}
+svg text.sm{font-size:12px}svg text.lb{font-weight:700;text-anchor:start;fill:var(--acc2)}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}svg .ahd{fill:var(--ink)}
+.flow{margin:10px auto 16px;max-width:480px;text-align:center}.flow svg{width:100%;height:auto}
+.flow figcaption{font-size:.9rem;color:var(--mute)}
+/* formulario */
+#trabajo{border:2px solid var(--acc)}
+.saved{font-size:.88rem;color:var(--ok);margin:0 0 6px}
+label{display:block;font-weight:650;margin:12px 0 4px}
+.req{color:var(--bad)}
+.help{font-size:.9rem;color:var(--mute);margin:-2px 0 6px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:light-dark(#fff,#0f141b);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px}
+textarea{resize:vertical;min-height:2.6em}
+textarea.mono{font:15px/1.5 ui-monospace,Consolas,"DejaVu Sans Mono",monospace;white-space:pre;overflow-x:auto}
+input:focus,textarea:focus,select:focus{outline:3px solid color-mix(in srgb,var(--acc) 35%,transparent);border-color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.br{border:1px solid var(--line);border-radius:12px;padding:4px 13px 12px;margin:10px 0;background:var(--card2)}
+.brh{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.brh small{color:var(--mute)}
+.it{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.it .itl{margin:0;font-weight:500}
+.ct{margin:18px 0 4px;color:var(--acc)}
+select.st[data-v=Listo]{background:var(--okbg);border-color:var(--ok)}
+select.st[data-v="En proceso"]{background:var(--warnbg);border-color:var(--warn)}
+select.st[data-v=Falta]{background:var(--badbg);border-color:var(--bad)}
+.bar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .3s}
+.bar.big{height:16px}
+.self{list-style:none;padding:0}.self label{font-weight:500;display:flex;gap:9px;align-items:flex-start;margin:6px 0}
+.self input{width:auto;margin-top:.35em;transform:scale(1.25)}
+button,.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:650;font-size:.95rem;border:0;border-radius:10px;padding:10px 15px;background:var(--acc);color:light-dark(#fff,#0b1220);cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+button:hover,.btn:hover{filter:brightness(1.08)}
+button.alt,.btn.alt{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+button.mini{padding:4px 10px;font-size:.82rem;background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+/* entrega */
+#entrega{border:2px solid var(--acc2)}
+.pasos{list-style:none;padding:0;counter-reset:p}
+.pasos>li{counter-increment:p;position:relative;padding:4px 0 12px 48px;margin:8px 0;border-bottom:1px solid var(--line)}
+.pasos>li:last-child{border-bottom:0}
+.pasos>li::before{content:counter(p);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--acc2);color:#fff;font-weight:800;display:grid;place-items:center}
+.pasos h3{margin:4px 0}
+.mail{font-weight:700;font-size:1.05rem;user-select:all;display:inline-block;white-space:nowrap}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--card2);padding:1px 5px;border-radius:5px;font-size:.92em;word-break:break-word}
+#msg{min-height:1.4em;font-weight:650;color:var(--ok);margin:8px 0}
+#msg.err{color:var(--bad)}
+details.more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.more summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pie-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer{text-align:center;font-size:.85rem;color:var(--mute);padding:18px 16px 30px;border-top:1px solid var(--line);background:var(--card)}
+footer p{margin:.2em 0}
+/* índice */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+a.card:hover{border-color:var(--acc);box-shadow:var(--sh)}
+.card .n{font-size:.8rem;font-weight:800;color:var(--acc2);text-transform:uppercase;letter-spacing:.04em}
+.card h3{margin:2px 0 4px;color:var(--acc)}
+.card p{margin:0;font-size:.93rem;color:var(--mute)}
+.card .tag{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pct{font-size:1.6rem;font-weight:800;color:var(--acc)}
+@media (max-width:640px){
+ body{font-size:16.5px}
+ main{padding:12px 10px 30px}
+ section,.hero{padding:4px 15px 14px;border-radius:12px}.hero{padding:16px 15px 14px}
+ .row,.cmp{grid-template-columns:1fr}
+ .sym{grid-template-columns:1fr 1fr}
+ .it{grid-template-columns:1fr}
+ .pasos>li{padding-left:42px}
+ th,td{padding:7px 8px}
+}
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff;font-size:11pt}
+ .steps,.toc,#entrega,.pie-nav,button,.btn,.theme,.saved,#prog,details{display:none!important}
+ section,.hero{box-shadow:none;border:1px solid #bbb;break-inside:auto}
+ #trabajo{break-before:page}
+ h2,h3,.ficha,.br,.cmp,tr,.it{break-inside:avoid}h2,h3{break-after:avoid}
+ input,textarea,select{display:none!important}
+ .pv{border:1px solid #999;border-radius:6px;padding:6px 8px;white-space:pre-wrap;min-height:1.6em;margin:2px 0 6px}
+ .top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ footer{border:0}
+}
+#navL{display:contents}
+.tuco .tb{fill:#6b4a2f;stroke:#3a2716;stroke-width:3}.tuco .th{fill:#8a6140;stroke:#3a2716;stroke-width:3}
+.tuco .tline{stroke:#3a2716;stroke-width:2.5}.tuco .tl,.tuco .ta{stroke:#3a2716;stroke-width:6;fill:none;stroke-linecap:round}
+.tuco .tf{fill:#3a2716}.tuco .tg{fill:#c8ff7a;stroke:#5aa52a;stroke-width:2}.tuco .tp{fill:#1a120b}
+.tuco .tm{stroke:#1a120b;stroke-width:3.5;fill:none;stroke-linecap:round}.tuco .tmo{fill:#5a1f1f;stroke:#1a120b;stroke-width:2.5}
+.tuco .tc{fill:#e89a7a;opacity:.6}.tuco .tq{font:bold 40px system-ui,sans-serif;fill:#e0a800}.tuco .ts{fill:#ffd23f}
+.tuco .glow{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.tuco .glow,.flies{animation:none!important}}
+.hero.night{position:relative;overflow:hidden;background:radial-gradient(circle at 20% 30%,#24345f,#0d1430 70%);color:#eef2ff;border:0}
+.hero.night .lead{color:#c9d3f2}.hero.night .kicker{background:rgba(157,255,92,.15);color:#c8ff7a}
+.heroin{position:relative;display:flex;gap:18px;align-items:center}
+.flies{position:absolute;inset:0;background-image:radial-gradient(#c8ff7a 1.4px,transparent 2px),radial-gradient(#9dff5c 1px,transparent 1.6px);background-size:90px 70px,130px 110px;background-position:10px 20px,40px 5px;opacity:.55;animation:fl 9s linear infinite}
+@keyframes fl{to{background-position:100px 90px,-90px 115px}}
+.say{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
+.sayT{flex:0 0 auto}.say.sm .sayT svg{width:72px;height:76px}
+.bub{position:relative;background:light-dark(#fffbe6,#2a2a14);border:2px solid light-dark(#f0d76a,#6b6326);border-radius:16px;padding:12px 15px;flex:1}
+.bub::before{content:"";position:absolute;left:-11px;top:24px;border:10px solid transparent;border-right-color:light-dark(#f0d76a,#6b6326);border-left:0}
+.momnav{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;counter-reset:m}
+.momnav a{display:inline-flex;gap:6px;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink);background:var(--card2);font-weight:600;font-size:.9rem}
+.mi{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accbg);margin-right:4px;font-size:1.1rem}
+.mom h2{display:flex;align-items:center}
+.ideas{display:grid;gap:12px}
+.idea{border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:12px;padding:6px 16px 10px;background:var(--card2)}
+.idea .in{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--acc2);margin:8px 0 0}
+.idea h3{margin:2px 0 6px}
+.meta{background:light-dark(#f2ffe4,#1b2a12);border:1px dashed light-dark(#8bc34a,#4f7a2a);border-radius:10px;padding:8px 12px}
+.meta span{display:block;font-size:.78rem;font-weight:800;text-transform:uppercase;color:light-dark(#4f7a2a,#a6e06a)}
+.wid{border:1px solid var(--line);border-radius:14px;padding:4px 16px 14px;margin:14px 0;background:var(--card)}
+.wid h4{font-size:1.1rem;color:var(--acc);margin:14px 0 4px}.wid h5{font-size:1rem;margin:16px 0 6px}
+.wid.tx{background:var(--card2)}
+.preg{margin:8px 0 14px}
+.preg label{font-weight:650}
+.mini2{font-size:.88rem;padding:7px 12px;margin-top:6px}
+[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.lock{font-size:.88rem;color:var(--warn);margin:4px 0}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.modelo{background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:10px;padding:10px 13px;margin:8px 0}
+.cl{list-style:none;padding:0;counter-reset:c}
+.cl li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:9px 10px;border-bottom:1px dashed var(--line);border-radius:8px}
+.cl li.ok{background:var(--okbg)}.cl li.bad{background:var(--badbg)}
+.clt{font-weight:550}
+.clb{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+button.cat{margin:0;padding:6px 10px;font-size:.85rem;background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+button.cat.on{background:var(--acc);color:light-dark(#fff,#0b1220);border-color:var(--acc)}
+.exp{grid-column:1/-1;font-size:.9rem}
+.res{font-size:.95rem;margin:8px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+button.tab{margin:0;background:var(--card2);color:var(--ink);border:1.5px solid var(--line);font-size:.9rem}
+button.tab.on{background:var(--acc2);color:light-dark(#fff,#0b1220);border-color:var(--acc2)}
+.eps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin:10px 0}
+.epsb{border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card2);position:relative}
+.epsb.ok{border-color:var(--ok);background:var(--okbg)}.epsb.bad{border-color:var(--bad);background:var(--badbg)}
+.epsb label{margin:2px 0 6px;font-size:.92rem}.epsb select{font-size:14px;padding:7px}
+.epsn{position:absolute;top:-10px;left:-8px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.arr{display:grid;place-items:center;font-size:1.5rem;color:var(--mute)}
+.sem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button.semb{display:flex;flex-direction:column;align-items:flex-start;text-align:left;margin:0;background:var(--card2);color:var(--ink);border:2px solid var(--line);font-weight:500}
+button.semb span{font-size:.85rem;color:var(--mute)}
+button.semb.verde.on{border-color:#2e9e4f;background:var(--okbg)}button.semb.amarillo.on{border-color:#d4a106;background:var(--warnbg)}button.semb.rojo.on{border-color:var(--bad);background:var(--badbg)}
+.mlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px}
+.mlg figure{margin:0;border:2px solid var(--line);border-radius:10px;padding:6px;text-align:center;background:var(--card2)}
+.mlg figure.arbol{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}.mlg figure.no{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.mlg figcaption{font-size:.85rem;font-weight:650}.mlg small{display:block;font-weight:500;color:var(--mute)}
+.fb{display:grid;gap:3px;margin-top:5px}.fb div{height:6px;background:var(--line);border-radius:4px;overflow:hidden}.fb span{display:block;height:100%;background:var(--acc2)}
+.mlr{display:flex;gap:14px;align-items:center;border-radius:12px;padding:10px 14px;margin:8px 0}
+.mlr.ok{background:var(--okbg)}.mlr.bad{background:var(--badbg)}.mlr p{margin:.2em 0}.big{font-size:1.1rem;font-weight:750}
+.mlx{display:flex;flex-wrap:wrap;gap:8px}
+label.chk{display:flex;align-items:center;gap:8px;font-weight:500;margin:6px 0;cursor:pointer}
+label.chk input{width:auto;transform:scale(1.25)}
+.mlx label.chk{border:1px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--card2)}
+.pv2{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:14px;align-items:start}
+.phone{border:3px solid var(--ink);border-radius:22px;padding:10px 12px 14px;background:var(--card2)}
+.ph{font-weight:800;text-align:center;padding:4px 0 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:8px 2px;border-bottom:1px solid var(--line);font-weight:500;font-size:.92rem;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{flex:0 0 42px;height:24px;border-radius:99px;background:var(--line);position:relative;transition:.2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sw input:checked+i{background:var(--acc2)}.sw input:checked+i::after{left:21px}
+.sw input:focus-visible+i{outline:3px solid var(--acc);outline-offset:2px}
+.sabe{border:2px dashed var(--line);border-radius:14px;padding:4px 14px 10px}
+.sabe ul{padding-left:1.2em}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0}
+.nuc{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.nuc:hover{border-color:var(--acc);box-shadow:var(--sh)}
+.nuc .lbl{font-size:.76rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--acc2)}
+.nuc h3{margin:0;color:var(--acc)}.nuc p{margin:0 0 6px;color:var(--mute);font-size:.93rem}
+.nuc .cnt{font-size:.85rem;font-weight:700;color:var(--acc)}
+.nuc.ipi{background:light-dark(#fff8e1,#2b2512);border-color:light-dark(#f0d76a,#6b6326)}
+.moms{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 12px}
+.moms div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card2)}
+.moms span{font-size:1.6rem;display:block}.moms p{margin:2px 0 0;font-size:.9rem;color:var(--mute)}
+.case{font-size:1.05rem;background:var(--accbg);border-radius:10px;padding:10px 14px}
+.claves{border:1px solid var(--line);border-radius:12px;padding:4px 14px 10px;margin-top:8px;background:var(--card2)}
+.av{list-style:none;padding:0}.av li{display:grid;grid-template-columns:1fr 140px auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ficha dt{font-size:.78rem}
+@media (max-width:640px){
+ .heroin{flex-direction:column;text-align:center}
+ .cl li{grid-template-columns:1fr}.clb{justify-content:flex-start}
+ .eps{grid-template-columns:1fr}.arr{transform:rotate(90deg);height:18px}
+ .moms{grid-template-columns:1fr 1fr}.sem{grid-template-columns:1fr}
+ .pv2{grid-template-columns:1fr}
+ .say .sayT svg{width:64px;height:68px}
+ .av li{grid-template-columns:1fr 80px auto}
+}
+@media print{.say .sayT,.flies,.momnav,#entrega,.tabs,button{display:none!important}.hero.night{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="top"><p class="inst" data-c="{institucion} · {nivel} · {materia} · {anio} {cursos}">Instituto Nuestra Señora del Carmen</p>
+<p class="tit" data-c="Núcleo {nucleo} · {titulo} · Ciclo {ciclo}">Núcleo 1 · Tecnología, IA y ciudadanía crítica</p></header>
+<nav class="steps" id="nav" aria-label="Secciones"><a href="../index.html" id="toHub" class="hub">🏠 Núcleos</a><span id="navL"></span><span class="sp"></span><button type="button" class="theme" id="theme">🌙 Oscuro</button></nav>
+<p class="callout warn" id="saveWarn" hidden style="margin:10px">⚠ Este navegador no permite guardar. Descargá tu cuaderno seguido para no perder lo que escribís.</p>
+<main id="app"><noscript><section><p><b>Esta página necesita JavaScript activado.</b></p></section></noscript></main>
+<footer><p data-c="{institucion} · {nivel} · {anio}">Instituto Nuestra Señora del Carmen</p>
+<p>Diseñado por <b data-c="{docente}">Esp. Ing. Astri Edith Andrada Tivani</b> · Consultas: <span data-c="{email}">astriandrada@gmail.com</span></p>
+<p data-c="Material de uso exclusivo institucional · © {ciclo}">Material de uso exclusivo institucional · © 2027</p></footer>
+<script src="config.js"></script>
+<script>window.DATA={"estaciones": [{"id": "e1", "n": 1, "titulo": "El gran cambio", "sub": "La escalera de la delegación", "guia": "Taller 1 · Guía N.º 1", "disparador": {"tuco": "piensa", "x": ["Hoy, antes de llegar a la escuela, ¿cuántas máquinas hicieron algo por vos? La alarma te despertó, el termotanque calentó el agua y una app eligió qué canción escuchar en el camino.", "Algunas de esas máquinas solo **hacen**. Otras, en cambio, **deciden**. ¿Te diste cuenta de cuáles?"], "preg": {"w": "preg", "id": "e1_disp", "q": "Anotá tres cosas que una máquina hizo hoy por vos. ¿Alguna tomó una decisión?", "modelo": "", "h": "", "rows": 2}}, "mochila": {"trae": "¿Qué sabés ya? Pensá en la diferencia entre un martillo y el algoritmo que te recomienda videos.", "ideas": [{"t": "Delegar", "x": "**Delegar** es transferir una capacidad humana (fuerza, precisión o decisión) a un artefacto para que la haga por nosotros. Desde la primera piedra afilada hasta la inteligencia artificial, la tecnología siempre fue eso: delegar funciones.", "m": "Como **pasar la posta** en una carrera de relevos: otro corre ese tramo, pero la carrera sigue siendo responsabilidad del equipo."}, {"t": "La escalera de la delegación", "x": "Cada escalón delega algo más profundo:\n**1. Herramientas** (delegación del gesto): la persona pone la energía y el control. Ej.: martillo, tijera.\n**2. Automatismos de lazo cerrado** (delegación de la programación): el artefacto actúa solo ante un estímulo, siguiendo reglas fijas. Ej.: termotanque, semáforo.\n**3. Inteligencia artificial** (delegación cognitiva): la máquina elige entre opciones según probabilidades. Ej.: el algoritmo de TikTok.", "m": "Pasamos de **la máquina que hace** a **la máquina que decide**. Es lo que el filósofo Éric Sadin llama el cambio de lugar de la técnica."}, {"t": "La caja negra: entrada, proceso y salida", "x": "Todo sistema tecnológico se puede analizar como una **caja negra**: no importa tanto cómo es por dentro, sino **qué entra, qué proceso hace y qué sale**.\n**Entrada (sensor):** la información que toma del mundo.\n**Proceso (controlador):** la decisión que toma con esa información.\n**Salida (actuador):** la acción que realiza.", "m": "Como **la cocina de un restaurante**: ves el pedido que entra y el plato que sale, pero no lo que pasa adentro."}]}, "accion": [{"w": "clasif", "id": "e1_esc", "titulo": "¿En qué escalón está?", "consigna": "Ubicá cada objeto en su escalón de la delegación. Después tocá «Comprobar».", "cats": [{"k": "1", "l": "1 · Herramienta"}, {"k": "2", "l": "2 · Automatismo"}, {"k": "3", "l": "3 · IA"}], "items": [["Martillo", "1", "La persona pone la fuerza y decide dónde golpear. El martillo solo potencia el gesto."], ["Termotanque", "2", "Un sensor mide la temperatura del agua y, con una regla fija, enciende o apaga el quemador."], ["Algoritmo que te recomienda videos", "3", "Elige entre millones de opciones según lo que aprendió de tus datos y los de otras personas."], ["Tijera", "1", "Es una herramienta: sin tu mano y tu fuerza no corta nada."], ["Semáforo con sensor de autos", "2", "Detecta autos y cambia la luz siguiendo reglas programadas. No «elige»: aplica siempre la misma regla."], ["GPS que cambia la ruta según el tránsito", "3", "Compara muchas rutas posibles con datos de tránsito y elige la que predice más rápida."], ["Bicicleta", "1", "Transforma tu fuerza en movimiento, pero vos pedaleás, frenás y elegís el camino."], ["Puerta automática del súper", "2", "Un sensor detecta movimiento y la puerta se abre. Siempre responde igual."], ["Teclado del celular que predice la próxima palabra", "3", "Calcula qué palabra es más probable según millones de textos y lo que vos escribís."], ["Heladera con termostato", "2", "El termostato mide la temperatura y prende el motor cuando sube. Es un lazo cerrado."], ["Filtro de correo no deseado (spam)", "3", "Aprendió a reconocer patrones de mensajes engañosos y decide qué correos esconder."]]}, {"w": "eps", "id": "e1_eps", "titulo": "Armá la caja negra", "consigna": "Elegí un sistema y completá su esquema: qué entra, qué decide y qué sale.", "sistemas": [{"nombre": "Aire acondicionado automático", "e": ["Un sensor mide la temperatura del ambiente", "La persona aprieta el botón cada cinco minutos", "El aire sale frío por las rejillas"], "p": ["Compara la temperatura medida con la elegida y decide si enfriar", "Mide la temperatura del ambiente", "Enciende el ventilador"], "s": ["El compresor y el ventilador enfrían el aire", "Compara la temperatura con la elegida", "El sensor mide el calor"], "expl": "El sensor de temperatura es la entrada; el controlador compara con la temperatura elegida y decide; el compresor y el ventilador son los actuadores. Es un automatismo de lazo cerrado: siempre aplica la misma regla."}, {"nombre": "Auto que frena solo ante un obstáculo", "e": ["Una cámara o un radar detecta el obstáculo y su distancia", "El conductor ve el obstáculo", "Los frenos se activan"], "p": ["Calcula si hay riesgo de choque y decide frenar", "Detecta la distancia al obstáculo", "Aprieta el pedal del freno"], "s": ["Los frenos detienen el auto", "Calcula la distancia", "La cámara filma la calle"], "expl": "La cámara o el radar son la entrada; la computadora del auto calcula el riesgo y decide; los frenos son el actuador. Los sistemas más modernos usan IA para reconocer qué es el obstáculo (una persona, un perro, una bolsa)."}]}, {"w": "grupo", "titulo": "Laboratorio de preguntas", "consigna": "Después de ver WALL-E y la conferencia de Marc Cortés, pensá estas preguntas. Escribí tu idea antes de comparar.", "pregs": [{"w": "preg", "id": "e1_lab1", "q": "La autonomía: si una app decide por nosotros qué camino tomar o qué música escuchar, ¿estamos perdiendo nuestra capacidad de elegir?", "modelo": "Una respuesta posible: no la perdemos de golpe, pero se debilita si siempre aceptamos lo que la app propone. Si nunca elegimos otro camino o buscamos música nueva por nuestra cuenta, la app termina eligiendo por costumbre. La clave es usarla como sugerencia y no como orden.", "h": "", "rows": 3}, {"w": "preg", "id": "e1_lab2", "q": "La cultura del descarte: en WALL-E los humanos delegaron todo a las máquinas. ¿Qué funciones humanas se descartaron y nunca deberían perderse?", "modelo": "Una respuesta posible: caminar, cocinar, conversar cara a cara, cuidar el planeta y decidir qué hacer con su propia vida. Las máquinas les resolvían todo y dejaron de pensar y de cuidarse entre ellos. Nunca deberíamos delegar el cuidado de los otros ni el juicio sobre lo que está bien o mal.", "h": "", "rows": 3}, {"w": "preg", "id": "e1_lab3", "q": "La transparencia: ¿por qué es peligroso no saber por qué un algoritmo nos muestra una noticia y nos oculta otra?", "modelo": "Una respuesta posible: porque el algoritmo puede mostrarnos solo lo que confirma lo que ya pensamos, o lo que más le conviene a la empresa, y no nos damos cuenta. Si no sabemos con qué criterio elige, no podemos reclamar ni buscar otras miradas.", "h": "", "rows": 3}]}], "cierre": {"sintesis": "La tecnología siempre fue delegar. Lo nuevo es que ahora delegamos **decisiones**. Por eso necesitamos saber qué entra, qué decide y qué sale de cada caja negra.", "semaforo": true, "preg": {"w": "preg", "id": "e1_cierre", "q": "En una oración: ¿qué diferencia hay entre «la máquina que hace» y «la máquina que decide»?", "modelo": "", "h": "", "rows": 2}}}, {"id": "e2", "n": 2, "titulo": "Auditores del futuro", "sub": "¿Eficiencia o descarte?", "guia": "Taller 2 · Guía N.º 1", "disparador": {"tuco": "alerta", "x": ["Un hospital compra un sistema que ordena la fila de la guardia. Es rapidísimo y nunca se cansa.", "¿Le dejarías decidir **quién entra primero**? ¿Y quién le explica a la familia que tiene que esperar?"], "preg": {"w": "preg", "id": "e2_disp", "q": "¿Qué parte de ese trabajo le darías a la máquina y qué parte dejarías en manos de una persona? ¿Por qué?", "modelo": "", "h": "", "rows": 2}}, "mochila": {"trae": "Pensá en un trabajo que conozcas de cerca (el de alguien de tu familia, por ejemplo). ¿Qué tareas podría hacer una máquina?", "ideas": [{"t": "Lo delegable: la rutina", "x": "Son tareas que siguen **reglas fijas**, se **repiten** o consisten en **procesar datos** rápido: cobrar, calcular, cargar datos, tomar asistencia. Una máquina las puede hacer, a veces mejor y más rápido que una persona.", "m": "Si una tarea se puede escribir **como una receta**, paso a paso, una máquina la puede seguir."}, {"t": "Lo no delegable: la subjetividad", "x": "Son tareas que necesitan **empatía**, **juicio ético** o **entender un contexto**: consolar, resolver un conflicto, darse cuenta de que alguien está triste. La UNESCO y el ideario de nuestra escuela insisten en que estas facultades no deben automatizarse.", "m": "Una IA puede escribir palabras de consuelo, pero **no siente** la tristeza del otro: une palabras que suelen ir juntas."}, {"t": "La cultura del descarte", "x": "Existe el riesgo de **descartar a una persona** porque una máquina hace su tarea más rápido. Un **auditor** analiza la tecnología y propone un **contrato de colaboración**: qué delegamos, qué protegemos y cómo cuidamos a las personas y al ambiente.", "m": "Como en el fútbol con el **VAR**: la tecnología muestra la jugada, pero la decisión la toma una persona."}]}, "accion": [{"w": "clasif", "id": "e2_tar", "titulo": "El mapa de las tareas", "consigna": "Clasificá cada tarea. ¿Es rutina (columna A) o necesita subjetividad (columna B)?", "cats": [{"k": "A", "l": "A · Rutina"}, {"k": "B", "l": "B · Subjetividad"}], "items": [["Médico: cargar datos en la historia clínica", "A", "Es registrar datos con un formato fijo. Un sistema puede hacerlo y la persona lo revisa."], ["Médico: consolar a un paciente", "B", "Requiere empatía y presencia. Ninguna máquina siente lo que el paciente vive."], ["Comerciante: cobrar con tarjeta", "A", "Es un procedimiento repetido con reglas claras."], ["Comerciante: atender a un cliente enojado", "B", "Hay que escuchar, entender qué le pasa y buscar una solución justa."], ["Agricultor: calcular las semillas por hectárea", "A", "Es un cálculo con datos. Una máquina lo hace con precisión."], ["Agricultor: sentir respeto por la tierra que trabaja", "B", "Es un valor y un vínculo. No se puede programar."], ["Docente: tomar asistencia", "A", "Es una tarea repetitiva: un sistema puede registrarla."], ["Docente: darse cuenta de que un alumno está triste aunque diga que está bien", "B", "Exige conocer a la persona y leer el contexto."], ["Docente: corregir un examen de opción múltiple", "A", "Las respuestas correctas están fijadas de antemano: es comparar con una clave."], ["Policía: decidir si usar la fuerza o el diálogo en una pelea", "B", "Es una decisión ética en un contexto cambiante. Equivocarse puede dañar a personas."], ["Policía: revisar cámaras buscando un rostro", "A", "Una máquina compara imágenes muy rápido. Ojo: si el sistema tiene sesgos, puede confundir personas, así que siempre lo revisa un humano."], ["Arquitecto: entender qué casa sueña una familia", "B", "Hay que escuchar, imaginar y comprender la vida de esa familia."]]}, {"w": "texto", "titulo": "Abriendo la caja negra: la prueba", "x": "Si en clase usan una IA generativa (como Gemini), hagan dos pruebas:\n**1. Prueba de eficiencia:** pídanle una tarea de la columna A (por ejemplo, «Armá un inventario de útiles escolares» o «Organizá turnos para usar la sala de informática»).\n**2. Prueba de humanidad:** pídanle una tarea de la columna B (por ejemplo, «Escribí palabras de consuelo para un paciente que recibió una mala noticia»).\nRegistren cada consulta en **Mi cuaderno › Bitácora de uso de IA**."}, {"w": "grupo", "titulo": "Análisis crítico", "consigna": "Observá el resultado de la prueba de humanidad.", "pregs": [{"w": "preg", "id": "e2_an1", "q": "¿La IA siente la tristeza del paciente o une palabras que estadísticamente suelen ir juntas? ¿Cómo te das cuenta?", "modelo": "Una respuesta posible: une palabras que suelen ir juntas. Se nota porque las frases son correctas pero generales: podrían servir para cualquier paciente. No sabe quién es esa persona, qué le gusta ni qué necesita en ese momento.", "h": "", "rows": 3}, {"w": "preg", "id": "e2_an2", "q": "¿Qué riesgos hay en delegar esa tarea por completo a una máquina?", "modelo": "Una respuesta posible: el paciente puede sentirse solo o tratado como un número; la máquina no se da cuenta si la persona necesita otra cosa (silencio, un abrazo, una explicación más simple); y el hospital podría usarla para tener menos personal en lugar de mejorar la atención.", "h": "", "rows": 3}]}, {"w": "grupo", "titulo": "Laboratorio de preguntas", "consigna": "«No hay ecología sin una adecuada antropología» (Laudato Si’). Pensá las tres dimensiones.", "pregs": [{"w": "preg", "id": "e2_dim1", "q": "Dimensión social: si una máquina reemplaza a un trabajador adulto, ¿qué lugar le da la sociedad a esa persona? ¿Lo descartamos o lo reinventamos?", "modelo": "Una respuesta posible: no deberíamos descartarlo. La sociedad y la empresa tienen la responsabilidad de capacitarlo para nuevas tareas, por ejemplo supervisar a la máquina o hacer el trabajo humano que la máquina no puede hacer.", "h": "", "rows": 3}, {"w": "preg", "id": "e2_dim2", "q": "Dimensión ambiental: una consulta a una IA consume mucha más energía y agua (para enfriar servidores) que una búsqueda común. ¿Es sostenible para nuestra «Casa Común»?", "modelo": "Una respuesta posible: no es sostenible si la usamos para todo y sin pensar. Tiene sentido cuando aporta algo que no podríamos hacer de otra forma; para buscar un dato simple alcanza con un buscador o un libro.", "h": "", "rows": 3}, {"w": "preg", "id": "e2_dim3", "q": "Dimensión ética: si un algoritmo con sesgos decide quién recibe una beca, ¿quién es responsable?", "modelo": "Una respuesta posible: las personas: quienes lo diseñaron, quienes eligieron los datos y la institución que decidió usarlo. Un algoritmo no puede ser responsable; por eso siempre tiene que haber una persona que revise y responda por la decisión.", "h": "", "rows": 3}]}, {"w": "campos", "id": "e2_contrato", "titulo": "Producción: Contrato de Colaboración Humano-Máquina", "consigna": "Elijan un oficio o profesión y escriban las «leyes» de su oficina o taller del futuro.", "campos": [{"id": "oficio", "l": "Oficio o profesión", "rows": 1}, {"id": "delegamos", "l": "1. Lo que delegamos (tareas que la IA hará por nosotros para ser más eficientes)", "rows": 3}, {"id": "protegemos", "l": "2. Lo que protegemos (tareas que no dejamos en manos de la IA para cuidar la dignidad y el contacto humano)", "rows": 3}, {"id": "clausula", "l": "3. Cláusula ética (cómo nos aseguramos de que la tecnología no dañe el ambiente ni discrimine a las personas)", "rows": 3}]}], "cierre": {"sintesis": "Una máquina puede ser eficiente en la rutina. Lo humano (la empatía, el juicio ético, el contexto) es lo que **protegemos**. Delegar con criterio es el trabajo de un auditor.", "preg": {"w": "preg", "id": "e2_cierre", "q": "Ticket de salida: escribí una tarea que nunca delegarías a una máquina y explicá por qué.", "modelo": "", "h": "", "rows": 2}}}, {"id": "e3", "n": 3, "titulo": "Dentro de la caja negra", "sub": "Aprendizaje automático y sesgos", "guia": "Taller 3 · Guía N.º 2", "disparador": {"tuco": "piensa", "x": ["Vos y tu compañero usan la misma app de videos. Sin embargo, a cada uno le aparecen cosas distintas.", "¿Quién eligió esos videos? ¿Cómo «sabe» la app lo que te gusta?"], "preg": {"w": "preg", "id": "e3_disp", "q": "¿Qué datos tuyos creés que usa la app para elegir qué mostrarte?", "modelo": "", "h": "", "rows": 2}}, "mochila": {"trae": "Pensá cómo aprendiste a reconocer un perro cuando eras chico. ¿Alguien te dio una regla o viste muchos perros?", "ideas": [{"t": "Aprendizaje automático", "x": "En el software tradicional, una persona escribe **cada regla**. En el **aprendizaje automático** (*machine learning*), la máquina **aprende patrones** a partir de muchísimos ejemplos (datos). Nadie le explica qué es un árbol: le muestran miles de fotos de árboles.", "m": "Igual que vos aprendiste a reconocer perros: nadie te dio una definición; viste muchos y tu cabeza encontró el patrón."}, {"t": "La caja negra", "x": "En muchos sistemas de IA sabemos **qué entra** (los datos) y **qué sale** (la decisión), pero **no cómo decide**. El proceso es opaco, incluso para quienes lo crearon. Por eso decimos que funciona como una caja negra.", "m": "Por eso me necesitan a mí: un bicho de luz. **Alumbrar la caja negra** es preguntar con qué datos aprendió y qué criterio usa."}, {"t": "El sesgo algorítmico", "x": "La IA no tiene sabiduría, solo estadística: **sabe lo que le mostraron**. Si los datos son incompletos o tienen prejuicios, la máquina los repite. Cuando un algoritmo sesgado decide quién accede a un crédito o a un trabajo, se producen **injusticias automatizadas**.", "m": "Si solo conocés pinos, cualquier árbol que no sea pino te parece «otra cosa». **La IA no piensa: compara patrones.**"}]}, "accion": [{"w": "ml", "id": "e3_ml"}, {"w": "preg", "id": "e3_med", "q": "Si solo le enseñaste a una IA fotos de médicos varones y le mostrás la foto de una médica, ¿qué creés que va a pasar? ¿Por qué?", "modelo": "Una respuesta posible: es probable que no la reconozca como médica o que lo haga con poca seguridad, porque en sus datos de entrenamiento «médico» siempre fue un varón. No es que la máquina «piense» que las mujeres no pueden ser médicas: repite el patrón incompleto de sus datos. El error viene de cómo se eligieron los ejemplos.", "h": "", "rows": 3}, {"w": "preg", "id": "e3_desc", "q": "Cultura del descarte: ¿cómo afecta a las personas que un algoritmo de seguridad o de trabajo esté mal entrenado y no reconozca la diversidad?", "modelo": "Una respuesta posible: algunas personas quedan afuera sin que nadie lo decida a propósito: una cámara que no reconoce ciertos rostros, un sistema que descarta currículums de un barrio o de un género. Como el sistema parece objetivo, es difícil reclamar.", "h": "", "rows": 3}, {"w": "texto", "titulo": "Experimentos con IA de verdad", "x": "Estos dos sitios son gratuitos y no necesitan cuenta:\n**Quick, Draw!** (quickdraw.withgoogle.com): dibujá y mirá si la IA adivina. Al final, tocá tus dibujos para ver cómo dibujaron otras personas del mundo esa misma palabra.\n**Teachable Machine** (teachablemachine.withgoogle.com): elegí «Image Project», cargá fotos de dos categorías (por ejemplo, paisajes de Córdoba y paisajes de Buenos Aires), tocá «Train Model» y probá con una foto nueva.\nAnotá el **porcentaje de seguridad** que da la máquina con una imagen difícil."}, {"w": "links", "items": [{"t": "Quick, Draw!", "url": "https://quickdraw.withgoogle.com/", "d": "Dibujá y descubrí cómo reconoce patrones una IA."}, {"t": "Teachable Machine", "url": "https://teachablemachine.withgoogle.com/", "d": "Entrená tu propio modelo con fotos."}]}, {"w": "campos", "id": "e3_manual", "titulo": "Producción: el Manual de la Caja Transparente", "consigna": "Informe técnico del experimento con Teachable Machine (o con el laboratorio de Tuco).", "campos": [{"id": "sensor", "l": "Sensor (entrada): ¿de dónde vienen los datos?", "rows": 2}, {"id": "control", "l": "Controlador (proceso): ¿qué hace el modelo?", "rows": 2}, {"id": "actuador", "l": "Actuador (salida): ¿qué resultado muestra?", "rows": 2}, {"id": "criterio", "l": "Definición de criterio: ¿qué característica creés que usó la máquina para diferenciar las fotos?", "rows": 2}, {"id": "transp", "l": "Propuesta de transparencia: ¿por qué es fundamental saber cómo se entrenan las máquinas para evitar injusticias?", "rows": 4}]}], "cierre": {"sintesis": "La IA aprende de los datos que le damos. Si los datos son incompletos, sus decisiones también. **El juicio y la ética siguen siendo nuestra responsabilidad.**", "preg": {"w": "preg", "id": "e3_cierre", "q": "Explicale a alguien de tu familia, en dos oraciones, qué es un sesgo algorítmico. Usá un ejemplo.", "modelo": "", "h": "", "rows": 2}}}, {"id": "e4", "n": 4, "titulo": "Ciudadanía digital", "sub": "Privacidad y sostenibilidad", "guia": "Taller integrador N.º 3", "disparador": {"tuco": "alerta", "x": ["Si alguien juntara todas tus búsquedas, tus «me gusta» y los lugares por donde pasaste esta semana, ¿qué sabría de vos?", "Seguramente más de lo que imaginás. Y esa información es el combustible de la inteligencia artificial."], "preg": {"w": "preg", "id": "e4_disp", "q": "¿Qué tres cosas podría adivinar de vos una app con esos datos?", "modelo": "", "h": "", "rows": 2}}, "mochila": {"trae": "¿Alguna vez entraste a la configuración de privacidad de una app? ¿Qué encontraste?", "ideas": [{"t": "Mi huella digital", "x": "Cada búsqueda, foto, «me gusta» o ubicación deja una **huella digital**. Con esos **datos personales** los algoritmos arman un perfil y predicen lo que vas a querer. **Configurar la privacidad** es defender tu **autonomía**: si un algoritmo predice todos tus deseos, perdés la libertad de elegir.", "m": "Como **pisadas en el barro**: cada paso queda marcado, y alguien que las sigue sabe por dónde anduviste."}, {"t": "El costo oculto de la IA", "x": "La tecnología no es inmaterial: tiene un **cuerpo físico**. Los servidores que hacen funcionar la IA consumen mucha **electricidad** y **agua** para enfriarse. Siguiendo Laudato Si’, un ciudadano digital se pregunta: **¿hace falta usar IA para esto** o estoy dañando la Casa Común sin sentido?", "m": "Usar IA para todo es como **dejar la canilla abierta**: no se ve el gasto en el momento, pero se acumula."}, {"t": "El humano como supervisor", "x": "**Delegar no es desentenderse.** Quien usa una IA tiene que verificar lo que responde, detectar errores y sesgos, y decidir. La OCDE señala que la responsabilidad final de un error algorítmico siempre es de una persona, nunca del código.", "m": "Como el **piloto automático** de un avión: vuela solo, pero el piloto no se duerme."}]}, "accion": [{"w": "priv", "id": "e4_priv"}, {"w": "campos", "id": "e4_huella", "titulo": "Mi huella digital (con una cuenta real)", "consigna": "Entrá a una cuenta que uses (Google, Instagram, TikTok…), buscá «Configuración y privacidad», elegí una opción activada y modificala. Si no tenés cuenta, usá el simulador de arriba.", "campos": [{"id": "opcion", "l": "¿Qué opción cambiaste?", "rows": 1}, {"id": "porque", "l": "¿Por qué es importante proteger ese dato?", "rows": 2}, {"id": "ia", "l": "¿Cómo creés que la IA usaría ese dato si estuviera activado?", "rows": 2}]}, {"w": "clasif", "id": "e4_usar", "titulo": "¿Hace falta IA para esto?", "consigna": "Para cada situación, decidí qué conviene.", "cats": [{"k": "no", "l": "Mejor sin IA"}, {"k": "si", "l": "IA, revisando"}], "items": [["Buscar la capital de Francia", "no", "Es un dato simple: alcanza con un buscador o un libro, que gastan mucho menos energía."], ["Pedirle a la IA que haga mi tarea completa para entregarla", "no", "No aprendés nada y no es tu trabajo. La IA puede ayudarte a entender, pero no reemplazar tu pensamiento."], ["Pedirle que me explique de otra forma un tema que no entendí, y después comprobarlo con la carpeta", "si", "Es un buen uso: te ayuda a pensar, y verificás con otra fuente."], ["Generar 200 imágenes por diversión hasta que alguna me guste", "no", "Tiene un costo ambiental alto para un beneficio muy chico. Mejor pensar qué querés y pedir pocas."], ["Traducir un mensaje para una persona que habla otro idioma y revisar que se entienda", "si", "Tiene un propósito claro y la revisás antes de enviarlo."], ["Escribir un mensaje para consolar a un amigo que está triste", "no", "Lo valioso es que salga de vos. Tu amigo necesita tus palabras, no las de una máquina."], ["Pedirle ideas para empezar un proyecto y después elegir y mejorar las mejores con el grupo", "si", "La IA sugiere y el grupo decide: así la usamos como apoyo."]]}, {"w": "preg", "id": "e4_regla", "q": "Escribí una «regla de oro» para tu grupo: ¿cuándo SÍ usar IA y cuándo NO?", "modelo": "Una respuesta posible: «Usamos IA cuando nos ayuda a pensar mejor (explicar, revisar, dar ideas) y siempre verificamos con otra fuente. No la usamos para datos simples, para hacer el trabajo por nosotros ni para lo que tiene que salir del corazón.»", "h": "", "rows": 3}, {"w": "texto", "titulo": "Laboratorio de IA: desafiando al algoritmo", "x": "Si en clase usan una IA generativa, escribí una consigna y analizá la respuesta con esta lista:\n**¿Parece humana o es repetitiva y robótica?**\n**¿Detectás algún sesgo?** (repite ideas, falta diversidad en los ejemplos, generaliza demasiado)\n**¿La confiarías sin revisarla en otra fuente?**\nRegistrá la consulta en **Mi cuaderno › Bitácora de uso de IA**: el prompt exacto, qué respondió, si la verificaste y qué decidiste."}, {"w": "campos", "id": "e4_lab", "titulo": "Mi análisis de la respuesta", "consigna": "Completá con lo que observaste.", "campos": [{"id": "prompt", "l": "Tu pregunta (prompt): la consigna exacta que le diste a la IA", "rows": 2}, {"id": "humana", "l": "¿La respuesta parece humana o es repetitiva y robótica?", "rows": 2}, {"id": "sesgo", "l": "¿Detectás algún sesgo o problema?", "rows": 2}, {"id": "conf", "l": "¿Confiarías en esa respuesta sin revisarla en otra fuente? ¿Por qué?", "rows": 2}]}], "cierre": {"sintesis": "Como ciudadanos digitales tenemos tres responsabilidades: **proteger nuestros datos**, **cuidar la Casa Común** y **supervisar a la IA**. La tecnología tiene que estar al servicio de las personas, y no al revés.", "preg": {"w": "preg", "id": "e4_cierre", "q": "Mi posición como ciudadano digital: ¿cómo puedo usar la IA sin perder mi capacidad de pensar y decidir por mí mismo?", "modelo": "", "h": "", "rows": 3}}}], "cuadro": [["delegacion", "Delegación de funciones"], ["caja", "Caja negra"], ["sesgo", "Sesgo algorítmico"], ["autonomia", "Autonomía humana"]], "ipi": [{"id": "ipi1", "tema": "Automatización", "caso": "Un supermercado de Río Cuarto instala cajas de autocobro y reduce la cantidad de cajeros.", "q": "¿Qué funciones se delegaron a la máquina? ¿Qué nuevo rol podrían tener las personas? ¿Qué opinás de esta decisión?", "claves": ["Nombro las funciones delegadas (cobrar, escanear, calcular el vuelto).", "Explico el nuevo rol humano: supervisar, ayudar, resolver problemas.", "Uso los conceptos de delegación o cultura del descarte.", "Doy mi opinión con un argumento."]}, {"id": "ipi2", "tema": "Sesgo", "caso": "Una empresa usa una IA para elegir personal. La entrenaron con los currículums de quienes contrató en los últimos diez años, casi todos varones. Ahora la IA descarta a muchas mujeres.", "q": "¿Por qué pasa esto? ¿Quién es responsable? ¿Qué propondrías para corregirlo?", "claves": ["Explico que la IA aprendió de datos incompletos o sesgados.", "Digo que la responsabilidad es de personas (quienes la diseñaron y la usan), no del algoritmo.", "Propongo algo concreto: datos más diversos, revisión humana, transparencia.", "Uso el concepto de sesgo algorítmico."]}, {"id": "ipi3", "tema": "Datos personales", "caso": "Instalás una app de linterna y te pide acceso a tu ubicación, tus contactos y el micrófono.", "q": "¿Qué hacés? Justificá tu decisión.", "claves": ["Detecto que una linterna no necesita esos permisos.", "Decido no darlos (o desinstalar la app) y explico por qué.", "Relaciono con la huella digital y el uso de datos para perfiles o publicidad.", "Menciono la autonomía o la privacidad."]}, {"id": "ipi4", "tema": "Caja negra", "caso": "Un banco le niega un préstamo a una familia. Cuando preguntan por qué, les responden: «Lo decidió el sistema».", "q": "¿Qué problema ves en esa respuesta? ¿Qué debería poder saber la familia?", "claves": ["Explico qué es una caja negra: no se sabe cómo decide.", "Señalo que «el sistema» no puede ser responsable: alguien tiene que responder.", "Pido transparencia: con qué datos y criterios se decidió, y la posibilidad de reclamar.", "Uso al menos un concepto y el ejemplo."]}, {"id": "ipi5", "tema": "Sostenibilidad", "caso": "Para elegir la portada de un trabajo, un grupo genera 200 imágenes con IA.", "q": "¿Es un uso responsable? ¿Qué harías distinto?", "claves": ["Menciono el costo oculto: energía y agua de los servidores.", "Relaciono con la Casa Común o la cultura del descarte.", "Propongo una alternativa: pensar antes, pedir pocas, dibujar, usar recursos propios.", "Doy mi opinión fundamentada."]}, {"id": "ipi6", "tema": "Autonomía", "caso": "Hace meses que solo escuchás la música que te recomienda la app, y siempre vas por el camino que te indica el GPS.", "q": "¿Seguís eligiendo vos? ¿Qué podrías hacer para recuperar tu capacidad de elegir?", "claves": ["Explico la diferencia entre sugerencia y decisión.", "Reconozco el riesgo de perder autonomía.", "Propongo acciones concretas (buscar música por mi cuenta, elegir otro camino).", "Uso el concepto de autonomía humana y un ejemplo."]}], "conceptos": [["Delegación de funciones", "Transferir una capacidad humana (fuerza, precisión o decisión) a un artefacto.", "Para analizar qué hace la tecnología por nosotros y qué seguimos haciendo nosotros.", "Pasar la posta en una carrera de relevos."], ["Automatización", "Que un sistema realice una tarea sin intervención humana directa.", "Para hacer tareas repetitivas más rápido y con precisión.", "El lavarropas que sigue solo su programa."], ["Herramienta", "Un artefacto que potencia la fuerza o el gesto humano; la persona pone la energía y el control.", "Para hacer tareas físicas con menos esfuerzo.", "Martillo, tijera."], ["Automatismo de lazo cerrado", "Un sistema que mide algo del entorno y reacciona solo, con reglas fijas.", "Para mantener algo bajo control sin una persona vigilando.", "El termotanque que mantiene el agua caliente."], ["Sensor", "El componente que toma información del entorno (la entrada).", "Para que el sistema sepa qué está pasando.", "Sensor de temperatura, cámara."], ["Controlador", "La parte que procesa la información y decide (el proceso).", "Para elegir qué acción hacer.", "La placa que compara la temperatura con la elegida."], ["Actuador", "El componente que realiza la acción (la salida).", "Para transformar la decisión en algo que pasa en el mundo.", "Motor, frenos, pantalla."], ["Inteligencia artificial", "Sistemas que realizan tareas que parecen requerir inteligencia humana, como reconocer imágenes o elegir entre opciones.", "Para delegar tareas de juicio y cognición, siempre con supervisión humana.", "El algoritmo que recomienda videos."], ["Aprendizaje automático", "La forma en que una IA aprende patrones a partir de muchos ejemplos, en lugar de seguir reglas escritas por una persona.", "Para resolver problemas donde es difícil escribir todas las reglas.", "Aprender a reconocer perros viendo muchos perros."], ["Caja negra", "Un sistema del que sabemos qué entra y qué sale, pero no cómo decide.", "Para darnos cuenta de que hay que pedir transparencia.", "La cocina de un restaurante."], ["Algoritmo", "Una secuencia ordenada de pasos o reglas para resolver un problema o tomar una decisión.", "Para que una máquina sepa qué hacer.", "Una receta de cocina."], ["Sesgo algorítmico", "Un error sistemático de una IA que favorece o perjudica a ciertos grupos, por datos incompletos o con prejuicios.", "Conocerlo sirve para detectar injusticias automatizadas y reclamar.", "Si solo conocés pinos, un algarrobo no te parece árbol."], ["Autonomía humana", "La capacidad de cada persona de pensar, elegir y decidir por sí misma.", "Para no dejar que un algoritmo decida nuestra vida.", "Tener el volante, aunque el GPS te sugiera el camino."], ["Huella digital", "El rastro de datos que dejamos al usar internet.", "Conocerla sirve para cuidar qué compartimos.", "Pisadas en el barro."], ["Datos personales", "Información que identifica a una persona o dice cosas sobre ella.", "Protegerlos cuida tu privacidad y tu seguridad.", "Nombre, ubicación, fotos, búsquedas."], ["Privacidad", "El derecho a decidir qué información tuya conocen los demás.", "Para que nadie use tus datos sin que lo sepas.", "Configurar quién ve tus publicaciones."], ["Cultura del descarte", "La actitud de desechar lo que ya no parece útil, incluidas las personas o la naturaleza.", "Para analizar críticamente el reemplazo de personas por máquinas.", "Descartar a un trabajador porque una máquina es más rápida."], ["Casa Común y sostenibilidad", "La idea de que el planeta es de todos y hay que cuidarlo; incluye el costo ambiental de la tecnología.", "Para preguntarnos si un uso de la tecnología vale lo que consume.", "La canilla abierta."], ["Supervisor humano", "La persona que controla, verifica y responde por lo que hace una máquina.", "Para que siempre haya alguien responsable.", "El piloto con el piloto automático."], ["Prompt", "La instrucción que le escribimos a una IA generativa.", "Para guiar la respuesta; cuanto más clara, mejor resultado.", "«Explicame con un ejemplo de Córdoba qué es un sensor»."]]};</script>
+<script>/* Tuco: un tuco (Pyrophorus punctatissimus), el bicho de luz de los montes de Córdoba.
+   Tiene dos «faros» verdes en el pecho: alumbra lo que no se ve. */
+function tucoSVG(mood, size){
+  mood=mood||'hola';size=size||160;
+  var arms={
+    hola:'<path d="M58 118 Q40 112 34 92" class="tl"/><path d="M142 118 Q164 104 166 80" class="tl"/><circle cx="166" cy="78" r="6" class="tf"/><circle cx="34" cy="90" r="6" class="tf"/>',
+    piensa:'<path d="M58 118 Q42 124 40 140" class="tl"/><circle cx="40" cy="142" r="6" class="tf"/>',
+    festeja:'<path d="M58 116 Q36 96 32 70" class="tl"/><path d="M142 116 Q164 96 168 70" class="tl"/><circle cx="32" cy="68" r="6" class="tf"/><circle cx="168" cy="68" r="6" class="tf"/>',
+    alerta:'<path d="M58 118 Q38 120 30 108" class="tl"/><path d="M142 118 Q162 120 170 108" class="tl"/><circle cx="30" cy="106" r="6" class="tf"/><circle cx="170" cy="106" r="6" class="tf"/>'
+  }[mood]||'';
+  var mouth={hola:'<path d="M88 78 Q100 90 112 78" class="tm"/>',piensa:'<path d="M92 82 Q100 80 110 84" class="tm"/>',
+    festeja:'<path d="M86 76 Q100 96 114 76 Z" class="tmo"/>',alerta:'<ellipse cx="100" cy="82" rx="6" ry="7" class="tmo"/>'}[mood]||'';
+  var brows=mood==='alerta'?'<path d="M76 44 L92 48" class="tm"/><path d="M124 44 L108 48" class="tm"/>':mood==='piensa'?'<path d="M76 46 Q84 40 92 46" class="tm"/><path d="M108 42 L124 44" class="tm"/>':'';
+  var pupils=mood==='piensa'?'<circle cx="88" cy="58" r="5" class="tp"/><circle cx="116" cy="58" r="5" class="tp"/>':'<circle cx="86" cy="62" r="5.5" class="tp"/><circle cx="114" cy="62" r="5.5" class="tp"/><circle cx="88" cy="60" r="1.8" fill="#fff"/><circle cx="116" cy="60" r="1.8" fill="#fff"/>';
+  var extra={piensa:'<text x="150" y="44" class="tq">?</text>',alerta:'<text x="152" y="46" class="tq">!</text>',
+    festeja:'<path d="M24 40 l4 8 l8 4 l-8 4 l-4 8 l-4 -8 l-8 -4 l8 -4z" class="ts"/><path d="M172 30 l3 6 l6 3 l-6 3 l-3 6 l-3 -6 l-6 -3 l6 -3z" class="ts"/>'}[mood]||'';
+  var id='g'+Math.random().toString(36).slice(2,7);
+  return '<svg class="tuco" viewBox="0 0 200 210" width="'+size+'" height="'+(size*1.05)+'" role="img" aria-label="Tuco, el bicho de luz">'+
+  '<defs><radialGradient id="'+id+'"><stop offset="0" stop-color="#eaffb0"/><stop offset=".45" stop-color="#9dff5c"/><stop offset="1" stop-color="#9dff5c" stop-opacity="0"/></radialGradient></defs>'+
+  '<path d="M84 22 Q74 6 58 4" class="ta"/><path d="M116 22 Q126 6 142 4" class="ta"/><circle cx="57" cy="4" r="4" class="tf"/><circle cx="143" cy="4" r="4" class="tf"/>'+
+  '<path d="M78 170 L70 196" class="tl"/><path d="M122 170 L130 196" class="tl"/><ellipse cx="68" cy="198" rx="10" ry="5" class="tf"/><ellipse cx="132" cy="198" rx="10" ry="5" class="tf"/>'+
+  arms+
+  '<ellipse cx="100" cy="138" rx="46" ry="44" class="tb"/>'+
+  '<path d="M100 98 L100 180" class="tline"/>'+
+  '<circle cx="80" cy="122" r="22" fill="url(#'+id+')" class="glow"/><circle cx="120" cy="122" r="22" fill="url(#'+id+')" class="glow"/>'+
+  '<circle cx="80" cy="122" r="8" class="tg"/><circle cx="120" cy="122" r="8" class="tg"/>'+
+  '<ellipse cx="100" cy="62" rx="44" ry="40" class="th"/>'+
+  '<ellipse cx="86" cy="62" rx="12" ry="14" fill="#fff"/><ellipse cx="114" cy="62" rx="12" ry="14" fill="#fff"/>'+pupils+brows+mouth+
+  '<ellipse cx="70" cy="78" rx="6" ry="3.5" class="tc"/><ellipse cx="130" cy="78" rx="6" ry="3.5" class="tc"/>'+
+  (mood==='piensa'?'<path d="M144 126 Q138 108 120 104" class="tl"/><circle cx="118" cy="103" r="7" class="tf"/>':'')+extra+'</svg>';
+}
+</script>
+<script>(function(){
+"use strict";
+var DEF={institucion:'Instituto Nuestra Señora del Carmen',titulo:'Tecnología, IA y ciudadanía crítica',nucleo:'1',materia:'Educación Tecnológica y Ciencias de la Computación',anio:'3.er año',cursos:'A y B',nivel:'Nivel Secundario',docente:'Esp. Ing. Astri Edith Andrada Tivani',email:'astriandrada@gmail.com',ciclo:'2027',inicio:'../index.html'};
+var CFG=Object.assign({},DEF,window.PROYECTO||{});
+var D=window.DATA,E=D.estaciones;
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')};
+var md=function(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>')};
+var plain=function(s){return String(s||'').replace(/\*\*?/g,'')};
+var hoy=function(){return new Date().toLocaleDateString('es-AR')};
+
+/* ---------------- textos de configuración ---------------- */
+document.querySelectorAll('[data-c]').forEach(function(e){e.textContent=e.getAttribute('data-c').replace(/\{(\w+)\}/g,function(m,k){return k in CFG?CFG[k]:m})});
+(function(){var h=$('toHub');if(h){if(CFG.inicio)h.href=CFG.inicio;else h.remove()}})();
+
+/* ---------------- estado ---------------- */
+var KEY='tuco_n'+CFG.nucleo+'_'+CFG.ciclo;
+var S={a:{},c:{},k:{},bit:[],sem:{}};
+try{var s0=JSON.parse(localStorage.getItem(KEY)||'null');if(s0&&typeof s0==='object')S=Object.assign(S,s0)}catch(e){}
+var okSave=true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));okSave=true}catch(e){okSave=false}var w=$('saveWarn');if(w)w.hidden=okSave}
+var A=function(id){return (S.a[id]||'').trim()};
+
+/* ---------------- Tuco ---------------- */
+function say(mood,html,cls){return '<div class="say '+(cls||'')+'"><div class="sayT">'+tucoSVG(mood,96)+'</div><div class="bub">'+html+'</div></div>'}
+
+/* ---------------- piezas ---------------- */
+function pregHTML(p,lbl){
+  var v=S.a[p.id]||'';
+  var h='<div class="preg" data-p="'+p.id+'"><label for="q_'+p.id+'">'+md(lbl||p.q)+'</label>'+(p.h?'<p class="help">'+md(p.h)+'</p>':'')+
+  '<textarea id="q_'+p.id+'" data-a="'+p.id+'" rows="'+(p.rows||3)+'">'+esc(v)+'</textarea>';
+  if(p.modelo){var open=!!S.k['m_'+p.id];
+    h+='<button type="button" class="alt mini2" data-model="'+p.id+'"'+(v.trim().length<40&&!open?' aria-disabled="true"':'')+'>💡 Comparar con una respuesta posible</button>'+
+    '<p class="lock" id="lk_'+p.id+'"'+(v.trim().length<40&&!open?'':' hidden')+'>Primero escribí tu idea (por lo menos un par de líneas). Pensar antes de mirar es lo que hace que aprendas.</p>'+
+    '<div class="modelo" id="md_'+p.id+'"'+(open?'':' hidden')+'>'+md(p.modelo)+'<p class="help">¿Qué tiene tu respuesta que esta no tiene? ¿Qué le agregarías a la tuya?</p></div>';}
+  return h+'</div>';
+}
+function clasifHTML(w){
+  var st=S.c[w.id]||{},done=!!S.k['c_'+w.id];
+  return '<div class="wid" id="w_'+w.id+'"><h4>'+md(w.titulo)+'</h4><p>'+md(w.consigna)+'</p><ol class="cl">'+w.items.map(function(it,i){
+    var ch=st[i],ok=done&&ch===it[1],bad=done&&ch&&ch!==it[1];
+    return '<li class="'+(ok?'ok':bad?'bad':'')+'"><span class="clt">'+md(it[0])+'</span><span class="clb" role="group" aria-label="Opciones">'+w.cats.map(function(c){
+      return '<button type="button" class="cat'+(ch===c.k?' on':'')+'" data-cl="'+w.id+'" data-i="'+i+'" data-k="'+c.k+'" aria-pressed="'+(ch===c.k)+'">'+esc(c.l)+'</button>'}).join('')+'</span>'+
+      (done&&ch?'<span class="exp">'+(ok?'✔ ':'✘ Era «'+esc(w.cats.filter(function(c){return c.k===it[1]})[0].l)+'». ')+md(it[2])+'</span>':'')+'</li>'}).join('')+'</ol>'+
+    '<button type="button" data-chk="'+w.id+'">Comprobar</button> <button type="button" class="alt" data-rst="'+w.id+'">Empezar de nuevo</button><p class="res" id="r_'+w.id+'">'+clRes(w)+'</p></div>';
+}
+function clRes(w){
+  if(!S.k['c_'+w.id])return '';var st=S.c[w.id]||{},n=w.items.length,ok=0,miss=0;
+  w.items.forEach(function(it,i){if(st[i]===it[1])ok++;if(!st[i])miss++});
+  return (miss?'Te faltan '+miss+' por ubicar. ':'')+'<b>'+ok+' de '+n+' correctas.</b> '+(ok===n?'¡Excelente! Alumbraste todo. 💡':ok>=n*0.7?'¡Muy bien! Leé las explicaciones de las que no salieron.':'Leé las explicaciones y volvé a intentarlo.');
+}
+function epsHTML(w){
+  var sel=S.k['eps_'+w.id+'_s']||0,sy=w.sistemas[sel],done=!!S.k['eps_'+w.id+'_ok'];
+  var lab={e:'Entrada (sensor)',p:'Proceso (controlador)',s:'Salida (actuador)'};
+  return '<div class="wid" id="w_'+w.id+'"><h4>'+md(w.titulo)+'</h4><p>'+md(w.consigna)+'</p><div class="tabs">'+w.sistemas.map(function(x,i){
+    return '<button type="button" class="tab'+(i===sel?' on':'')+'" data-eps="'+w.id+'" data-s="'+i+'">'+esc(x.nombre)+'</button>'}).join('')+'</div>'+
+    '<div class="eps">'+['e','p','s'].map(function(k,j){var opts=shuf(sy[k].slice(),w.id+sel+k),v=S.a['eps_'+w.id+'_'+sel+'_'+k]||'';
+      var ok=done&&v===sy[k][0],bad=done&&v!==sy[k][0];
+      return '<div class="epsb '+k+(ok?' ok':bad?' bad':'')+'"><span class="epsn">'+(j+1)+'</span><label for="eps_'+w.id+'_'+k+'">'+lab[k]+'</label><select id="eps_'+w.id+'_'+k+'" data-a="eps_'+w.id+'_'+sel+'_'+k+'"><option value="">— elegí —</option>'+
+      opts.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></div>'+(j<2?'<div class="arr" aria-hidden="true">→</div>':'')}).join('')+'</div>'+
+    '<button type="button" data-epschk="'+w.id+'">Comprobar</button><div class="res">'+(done?epsRes(w,sy,sel):'')+'</div></div>';
+}
+function epsRes(w,sy,sel){var ok=['e','p','s'].filter(function(k){return S.a['eps_'+w.id+'_'+sel+'_'+k]===sy[k][0]}).length;
+  return '<p><b>'+ok+' de 3.</b> '+(ok===3?'¡Caja negra alumbrada! ':'Revisá las que están en rojo. ')+'</p>'+(ok===3?'<p class="modelo">'+md(sy.expl)+'</p>':'')}
+function shuf(a,seed){var h=0;for(var i=0;i<seed.length;i++)h=(h*31+seed.charCodeAt(i))>>>0;for(var j=a.length-1;j>0;j--){h=(h*1103515245+12345)>>>0;var r=h%(j+1),t=a[j];a[j]=a[r];a[r]=t}return a}
+function camposHTML(w){
+  return '<div class="wid"><h4>'+md(w.titulo)+'</h4><p>'+md(w.consigna)+'</p>'+w.campos.map(function(c){var id=w.id+'_'+c.id,v=S.a[id]||'';
+    return '<label for="q_'+id+'">'+md(c.l)+'</label>'+(c.rows===1?'<input id="q_'+id+'" data-a="'+id+'" value="'+esc(v)+'">':'<textarea id="q_'+id+'" data-a="'+id+'" rows="'+c.rows+'">'+esc(v)+'</textarea>')}).join('')+'</div>';
+}
+function semHTML(id){var v=S.sem[id]||'';
+  var o=[['verde','🟢 Verde','La delegación cognitiva es una oportunidad para mejorar el mundo y cuidar nuestra Casa Común.'],['amarillo','🟡 Amarillo','Me preocupa la pérdida de autonomía: hay que supervisar siempre a la máquina.'],['rojo','🔴 Rojo','Delegar el juicio ético a un algoritmo es un riesgo para la dignidad humana.']];
+  return '<div class="wid"><h4>El semáforo ético</h4><p>¿Qué sentís frente al avance de la IA? Elegí tu color.</p><div class="sem">'+o.map(function(x){
+    return '<button type="button" class="semb '+x[0]+(v===x[0]?' on':'')+'" data-sem="'+id+'" data-v="'+x[0]+'" aria-pressed="'+(v===x[0])+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'}).join('')+'</div>'+
+    pregHTML({id:id+'_por',q:'¿Por qué elegiste ese color?',rows:2})+'</div>';
+}
+function linksHTML(w){return '<div class="cards">'+w.items.map(function(l){return '<a class="card" href="'+esc(l.url)+'" target="_blank" rel="noopener"><h3>'+esc(l.t)+' ↗</h3><p>'+esc(l.d)+'</p></a>'}).join('')+'</div>'}
+
+/* ---------------- laboratorio de aprendizaje automático ---------------- */
+var ML={
+  base:[{n:'Pino',c:'arbol',f:[.1,.3,1],d:'pino'},{n:'Pino alto',c:'arbol',f:[.15,.22,.9],d:'pino2'},{n:'Pino chico',c:'arbol',f:[.05,.38,1],d:'pino3'},
+        {n:'Nube',c:'no',f:[.95,.9,0],d:'nube'},{n:'Pelota',c:'no',f:[1,.5,0],d:'pelota'},{n:'Poste de luz',c:'no',f:[.2,.05,0],d:'poste'}],
+  extra:[{n:'Ombú',c:'arbol',f:[.9,.85,.95],d:'ombu'},{n:'Sauce',c:'arbol',f:[.7,.6,.85],d:'sauce'},{n:'Lapacho en flor',c:'arbol',f:[.85,.7,.25],d:'lapacho'}],
+  test:[{n:'Algarrobo',c:'arbol',f:[.85,.9,.85],d:'algarrobo'},{n:'Jacarandá en flor',c:'arbol',f:[.85,.8,.3],d:'jacaranda'},{n:'Pino nuevo',c:'arbol',f:[.1,.3,.95],d:'pino'}]
+};
+function draw(d,sz){sz=sz||70;var g={
+  pino:'<rect x="46" y="74" width="8" height="16" fill="#7a4e2d"/><polygon points="50,8 22,76 78,76" fill="#2f7d3b"/>',
+  pino2:'<rect x="46" y="78" width="8" height="14" fill="#7a4e2d"/><polygon points="50,4 30,80 70,80" fill="#2b6f35"/>',
+  pino3:'<rect x="46" y="72" width="8" height="18" fill="#7a4e2d"/><polygon points="50,26 22,74 78,74" fill="#3a8a44"/>',
+  nube:'<g fill="#eef3fa" stroke="#9fb0c8" stroke-width="2"><circle cx="34" cy="54" r="16"/><circle cx="54" cy="44" r="20"/><circle cx="70" cy="56" r="14"/><rect x="30" y="54" width="44" height="16" rx="8"/></g>',
+  pelota:'<circle cx="50" cy="56" r="26" fill="#f08a24" stroke="#a55510" stroke-width="2"/><path d="M24 56 Q50 40 76 56 M50 30 Q38 56 50 82" stroke="#a55510" stroke-width="2" fill="none"/>',
+  poste:'<rect x="47" y="14" width="6" height="76" fill="#8b929c"/><rect x="40" y="10" width="20" height="8" rx="3" fill="#5f666f"/><circle cx="50" cy="22" r="5" fill="#ffe17a"/>',
+  ombu:'<rect x="42" y="60" width="16" height="30" fill="#6d4426"/><ellipse cx="50" cy="44" rx="40" ry="28" fill="#3f8f3a"/>',
+  sauce:'<rect x="46" y="54" width="8" height="36" fill="#6d4426"/><path d="M14 74 Q20 20 50 18 Q80 20 86 74 Q70 50 50 46 Q30 50 14 74Z" fill="#7cb342"/>',
+  lapacho:'<rect x="45" y="58" width="10" height="32" fill="#6d4426"/><ellipse cx="50" cy="42" rx="34" ry="26" fill="#e46aa6"/>',
+  algarrobo:'<path d="M44 90 L46 60 Q38 50 30 52 M56 90 L54 60 Q62 48 72 50" stroke="#6d4426" stroke-width="8" fill="none"/><ellipse cx="50" cy="40" rx="42" ry="22" fill="#5e9c3e"/>',
+  jacaranda:'<rect x="45" y="58" width="10" height="32" fill="#6d4426"/><ellipse cx="50" cy="40" rx="38" ry="25" fill="#8e6ad8"/>'
+}[d]||'';return '<svg viewBox="0 0 100 96" width="'+sz+'" height="'+(sz*.96)+'" aria-hidden="true">'+g+'</svg>'}
+function bars(f){var L=['Forma: puntiaguda → redonda','Proporción: alta → ancha','Color: no verde → verde'];
+  return '<div class="fb">'+f.map(function(v,i){return '<div title="'+L[i]+'"><span style="width:'+Math.round(v*100)+'%"></span></div>'}).join('')+'</div>'}
+function mlTrain(){var x=ML.base.slice();(S.k.mlx||[]).forEach(function(n){var e=ML.extra.filter(function(z){return z.n===n})[0];if(e)x.push(e)});return x}
+function mlPredict(f){var T=mlTrain(),best=null,bd={arbol:1e9,no:1e9};
+  T.forEach(function(t){var d=Math.sqrt(t.f.reduce(function(a,v,i){return a+(v-f[i])*(v-f[i])},0));if(d<bd[t.c])bd[t.c]=d;if(!best||d<best.d)best={t:t,d:d}});
+  var c=best.t.c,o=c==='arbol'?'no':'arbol',conf=Math.round(100*bd[o]/(bd[o]+bd[c]));return {c:c,conf:conf,near:best.t.n}}
+function mlHTML(w){
+  var T=mlTrain(),sel=S.k.mlt;
+  var r='';if(sel!=null){var t=ML.test[sel],p=mlPredict(t.f),ok=p.c===t.c;
+    r='<div class="mlr '+(ok?'ok':'bad')+'">'+draw(t.d,90)+'<div><p class="big">'+(p.c==='arbol'?'🌳 «Es un árbol»':'🚫 «No es un árbol»')+' · '+p.conf+' % de seguridad</p><p>Se parece más a: <b>'+esc(p.near)+'</b>.</p>'+
+    (ok?'<p>✔ Acertó.'+(sel<2&&(S.k.mlx||[]).length?' ¡Los ejemplos nuevos lo ayudaron!':'')+'</p>':'<p>✘ Se equivocó. Mirá con qué ejemplos aprendió: ¿había algún árbol parecido a este?</p>')+'</div></div>';}
+  return '<div class="wid ml" id="w_'+w.id+'"><h4>Laboratorio: entrená al Tucobot 🤖</h4>'+say('festeja','El Tucobot es una IA muy simple. Mira tres cosas de cada imagen (la <b>forma</b>, la <b>proporción</b> y el <b>color</b>) y busca el ejemplo más parecido que conoce. ¿Podrá reconocer árboles de nuestras sierras?','sm')+
+  '<h5>1. Los datos con los que aprendió</h5><div class="mlg">'+T.map(function(t){return '<figure class="'+t.c+'">'+draw(t.d)+'<figcaption>'+esc(t.n)+'<small>'+(t.c==='arbol'?'árbol':'no es árbol')+'</small></figcaption>'+bars(t.f)+'</figure>'}).join('')+'</div>'+
+  '<p class="help">Las barritas muestran lo que «mira» la máquina: forma, proporción y color. No ve el árbol como vos: solo ve números.</p>'+
+  '<h5>2. Probalo con una imagen nueva</h5><div class="tabs">'+ML.test.map(function(t,i){return '<button type="button" class="tab'+(sel===i?' on':'')+'" data-mlt="'+i+'">'+esc(t.n)+'</button>'}).join('')+'</div>'+r+
+  '<h5>3. Mejorá los datos</h5><p>Agregá ejemplos nuevos al entrenamiento y volvé a probar.</p><div class="mlx">'+ML.extra.map(function(e){var on=(S.k.mlx||[]).indexOf(e.n)>=0;
+    return '<label class="chk">'+'<input type="checkbox" data-mlx="'+esc(e.n)+'"'+(on?' checked':'')+'>'+draw(e.d,44)+' '+esc(e.n)+'</label>'}).join('')+'</div>'+
+  '<div class="callout">¿Qué aprendimos? La máquina no «sabe» qué es un árbol: compara con lo que le mostraron. Si solo aprendió con pinos, un algarrobo le parece una nube. <b>Eso es un sesgo de los datos.</b> Y si nunca vio un árbol con flores violetas, el jacarandá la confunde.</div></div>';
+}
+
+/* ---------------- simulador de privacidad ---------------- */
+var PRIV=[['ubic','Ubicación precisa siempre activada','Sabe dónde vivís, a qué escuela vas y a qué hora salís.'],
+ ['anun','Anuncios personalizados','Te muestra publicidad según tus gustos, búsquedas y compras.'],
+ ['pub','Perfil público','Cualquier persona, incluso desconocidos, ve tus fotos y comentarios.'],
+ ['cara','Reconocimiento de rostros en fotos','Identifica tu cara y la de tus amigos en fotos que suben otras personas.'],
+ ['cont','Acceso a contactos','Conoce a tus amigos y familiares, aunque ellos no usen la app.'],
+ ['hist','Guardar historial de búsquedas y videos','Recuerda todo lo que buscaste y miraste para predecir qué vas a querer.'],
+ ['ent','Usar mis publicaciones para entrenar su IA','Tus fotos y textos se usan para entrenar sus modelos.']];
+function privHTML(w){var P=S.k.priv||{},on=PRIV.filter(function(x){return P[x[0]]!==false});
+  var pc=Math.round(100*on.length/PRIV.length);
+  return '<div class="wid priv" id="w_'+w.id+'"><h4>Simulador: la configuración de «FotoMate»</h4><p class="help">FotoMate es una app inventada para practicar. Así suelen venir muchas apps: casi todo activado.</p><div class="pv2"><div class="phone"><div class="ph">⚙️ Configuración y privacidad</div>'+
+  PRIV.map(function(x){var v=P[x[0]]!==false;return '<label class="sw"><span>'+esc(x[1])+'</span><input type="checkbox" role="switch" data-priv="'+x[0]+'"'+(v?' checked':'')+'><i aria-hidden="true"></i></label>'}).join('')+'</div>'+
+  '<div class="sabe"><h5>🔦 Lo que FotoMate sabe de vos</h5><div class="bar big"><div style="width:'+pc+'%"></div></div><p><b>Exposición: '+pc+' %</b></p>'+
+  (on.length?'<ul>'+on.map(function(x){return '<li>'+esc(x[2])+'</li>'}).join('')+'</ul>':'<p>¡Bien! Ahora la app sabe lo mínimo para funcionar. Igual, lo que publicás sigue dejando huella.</p>')+'</div></div>'+
+  '<p class="help">Pensá: ¿cuáles de estas opciones necesita de verdad una app de fotos para funcionar?</p></div>';
+}
+
+/* ---------------- páginas ---------------- */
+var MOM=[['disp','⚡','Disparador'],['moch','🎒','Mochila'],['acc','🛠️','Acción'],['cie','🎯','Cierre']];
+function nav(cur){
+  var it=[['inicio','Inicio']].concat(E.map(function(e){return [e.id,'Estación '+e.n]})).concat([['ipi','IPI'],['conceptos','Conceptos'],['cuaderno','📒 Mi cuaderno']]);
+  $('navL').innerHTML=it.map(function(x){return '<a href="#'+x[0]+'"'+(x[0]===cur?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('');
+  var a=$('navL').querySelector('[aria-current]'),n=$('nav');if(a)n.scrollLeft=Math.max(0,a.offsetLeft-80);
+}
+function ids(e){var r=[e.id+'_disp',e.id+'_trae'];e.accion.forEach(function(w){if(w.w==='preg')r.push(w.id);if(w.w==='grupo')w.pregs.forEach(function(p){r.push(p.id)});if(w.w==='clasif')r.push('c:'+w.id);if(w.w==='campos')w.campos.forEach(function(c){r.push(w.id+'_'+c.id)})});r.push(e.cierre.preg.id);return r}
+function prog(e){var r=ids(e),d=r.filter(function(x){return x.indexOf('c:')===0?!!S.k['c_'+x.slice(2)]:A(x)!==''}).length;return [d,r.length]}
+function home(){
+  return '<div class="hero night"><div class="flies" aria-hidden="true"></div><div class="heroin">'+tucoSVG('hola',150)+'<div><p class="kicker">Núcleo '+esc(CFG.nucleo)+' · '+esc(CFG.anio)+' · Ciclo '+esc(CFG.ciclo)+'</p><h1>Tuco y la caja negra</h1><p class="lead">'+esc(CFG.titulo)+': un espacio de apoyo para repasar, practicar y pensar lo que trabajamos en clase.</p></div></div></div>'+
+  '<section>'+say('hola','<b>¡Hola! Soy Tuco.</b> Soy un <b>tuco</b>, un bicho de luz que vive en los montes de Córdoba. Tengo dos faros verdes en el pecho y mi trabajo es <b>alumbrar lo que no se ve</b>.<br>En este núcleo vamos a alumbrar algo muy oscuro: la <b>caja negra</b> de la tecnología. ¿Quién decide cuando decide una máquina?')+
+  '<p class="help">Dato real: el tuco (<i>Pyrophorus punctatissimus</i>) es un escarabajo nativo de la Argentina. Su luz verdosa sale de dos manchas que tiene en el tórax.</p></section>'+
+  '<section><h2>El mapa del núcleo</h2><p>Cuatro estaciones, en orden. Cada una acompaña un taller de clase.</p><div class="ngrid">'+E.map(function(e){var p=prog(e);
+    return '<a class="nuc" href="#'+e.id+'"><span class="lbl">Estación '+e.n+' · '+esc(e.guia)+'</span><h3>'+esc(e.titulo)+'</h3><p>'+esc(e.sub)+'</p><div class="bar"><div style="width:'+Math.round(100*p[0]/p[1])+'%"></div></div><span class="cnt">'+p[0]+' de '+p[1]+' actividades</span></a>'}).join('')+
+  '<a class="nuc ipi" href="#ipi"><span class="lbl">Para la evaluación</span><h3>Prepará la IPI</h3><p>Seis situaciones problemáticas para practicar.</p><span class="cnt">40 % de la nota →</span></a></div></section>'+
+  '<section><h2>Cómo funciona cada estación</h2><div class="moms">'+[['⚡','Disparador','Una situación para encender la chispa.'],['🎒','Mochila','Pocas ideas, en orden, con una imagen para recordarlas.'],['🛠️','Acción','Actividades para pensar y probar.'],['🎯','Cierre','La idea clave y tu ticket de salida.']].map(function(m){return '<div><span>'+m[0]+'</span><b>'+m[1]+'</b><p>'+m[2]+'</p></div>'}).join('')+'</div>'+
+  '<div class="callout warn"><b>Primero pensá vos.</b> En muchas preguntas hay una «respuesta posible» para comparar, pero se abre recién cuando escribiste la tuya. Si le pedís la respuesta a una IA, la IA aprende… y vos no.</div>'+
+  '<p>Todo lo que escribís se guarda <b>solo en este navegador</b>. En <a href="#cuaderno">📒 Mi cuaderno</a> lo podés descargar en Word, guardar una copia de respaldo o enviarlo por mail si tu docente lo pide.</p></section>'+
+  '<section><h2>¿Qué se aprende en este núcleo?</h2><p>A <b>problematizar y valorar las intervenciones tecnológicas</b>: cómo la tecnología y la IA transforman lo que hacemos, cómo nos relacionamos y cómo trabajamos.</p><ul>'+
+  '<li>Distinguir funciones que hacen las personas y funciones delegadas a sistemas tecnológicos.</li><li>Describir cambios en prácticas sociales o laborales a partir de las tecnologías digitales.</li><li>Configurar opciones de privacidad y justificar por qué.</li><li>Dar una opinión fundamentada sobre una tecnología, con al menos un concepto y un ejemplo.</li></ul>'+
+  '<h3>¿Cómo se evalúa?</h3><div class="cards"><div class="card"><span class="pct">30 %</span><h3>Guías 1 y 2</h3><p>Analizar sistemas automáticos, la delegación de funciones y la interacción entre personas y tecnologías.</p></div>'+
+  '<div class="card"><span class="pct">30 %</span><h3>Taller integrador N.º 3</h3><p>Configurar la privacidad, fundamentar el uso responsable y llevar la bitácora de uso de IA.</p></div>'+
+  '<div class="card"><span class="pct">40 %</span><h3>IPI</h3><p>Resolver situaciones sobre automatización, sesgos en la IA y protección de datos. Puede ser escrita u oral.</p></div></div>'+
+  '<p class="help">También se valoran la participación, el compromiso, el cuidado del equipamiento y la colaboración en el Laboratorio de Preguntas.</p></section>';
+}
+function estacion(e){
+  var i=E.indexOf(e),prev=E[i-1],next=E[i+1];
+  var h='<div class="hero"><p class="kicker">Estación '+e.n+' de '+E.length+' · '+esc(e.guia)+'</p><h1>'+esc(e.titulo)+'</h1><p class="lead">'+esc(e.sub)+'</p>'+
+   '<ol class="momnav">'+MOM.map(function(m){return '<li><a href="#'+e.id+'/'+m[0]+'"><span>'+m[1]+'</span>'+m[2]+'</a></li>'}).join('')+'</ol></div>';
+  h+='<section id="'+e.id+'-disp" class="mom"><h2><span class="mi">⚡</span> Disparador</h2>'+say(e.disparador.tuco,e.disparador.x.map(md).join('<br><br>'))+pregHTML(e.disparador.preg)+'</section>';
+  h+='<section id="'+e.id+'-moch" class="mom"><h2><span class="mi">🎒</span> Mochila</h2><p class="help">Primero, lo que ya traés:</p>'+pregHTML({id:e.id+'_trae',q:e.mochila.trae,rows:2})+
+   '<p class="help">Ahora, lo que te llevás. Son <b>'+e.mochila.ideas.length+' ideas</b>, en orden:</p><div class="ideas">'+e.mochila.ideas.map(function(d,j){
+    return '<article class="idea"><p class="in">Idea '+(j+1)+' de '+e.mochila.ideas.length+'</p><h3>'+esc(d.t)+'</h3><p>'+md(d.x)+'</p><p class="meta"><span>🔦 Para recordarla</span>'+md(d.m)+'</p></article>'}).join('')+'</div></section>';
+  h+='<section id="'+e.id+'-acc" class="mom"><h2><span class="mi">🛠️</span> Acción</h2>'+e.accion.map(wid).join('')+'</section>';
+  h+='<section id="'+e.id+'-cie" class="mom"><h2><span class="mi">🎯</span> Cierre</h2>'+say('festeja','<b>La idea clave:</b> '+md(e.cierre.sintesis))+(e.cierre.semaforo?semHTML(e.id+'_sem'):'')+pregHTML(e.cierre.preg)+'</section>';
+  h+='<nav class="pie-nav">'+(prev?'<a class="btn alt" href="#'+prev.id+'">← Estación '+prev.n+'</a>':'<a class="btn alt" href="#inicio">← Inicio</a>')+(next?'<a class="btn" href="#'+next.id+'">Estación '+next.n+' →</a>':'<a class="btn" href="#ipi">Prepará la IPI →</a>')+'</nav>';
+  return h;
+}
+function wid(w){
+  if(w.w==='preg')return '<div class="wid">'+pregHTML(w)+'</div>';
+  if(w.w==='grupo')return '<div class="wid"><h4>'+md(w.titulo)+'</h4><p>'+md(w.consigna)+'</p>'+w.pregs.map(function(p){return pregHTML(p)}).join('')+'</div>';
+  if(w.w==='clasif')return clasifHTML(w);
+  if(w.w==='eps')return epsHTML(w);
+  if(w.w==='campos')return camposHTML(w);
+  if(w.w==='texto')return '<div class="wid tx"><h4>'+md(w.titulo)+'</h4><p>'+md(w.x)+'</p></div>';
+  if(w.w==='links')return linksHTML(w);
+  if(w.w==='ml')return mlHTML(w);
+  if(w.w==='priv')return privHTML(w);
+  return '';
+}
+function ipi(){
+  return '<div class="hero"><p class="kicker">Instancia de Producción Individual · 40 %</p><h1>Prepará la IPI</h1><p class="lead">En la IPI vas a resolver situaciones sobre automatización, sesgos en la IA y protección de datos. Practicá con estos seis casos.</p></div>'+
+  '<section><h2>Cómo responder una situación problemática</h2><ol class="pasos"><li><h3>Identificá el concepto</h3><p>¿De qué trata? ¿Delegación, caja negra, sesgo, datos, autonomía, sostenibilidad?</p></li><li><h3>Explicalo con el caso</h3><p>Usá los datos de la situación, no una definición de memoria.</p></li><li><h3>Tomá posición y fundamentala</h3><p>Decí qué pensás o qué harías, con <b>al menos un concepto y un ejemplo</b>.</p></li></ol>'+
+  say('alerta','Escribí tu respuesta <b>antes</b> de mirar la lista «Lo que no puede faltar». Después marcá lo que sí pusiste y completá lo que te falte.','sm')+'</section>'+
+  D.ipi.map(function(c,i){var v=S.a[c.id]||'',open=!!S.k['m_'+c.id];
+    return '<section class="caso"><h2>Caso '+(i+1)+' · '+esc(c.tema)+'</h2><p class="case">'+md(c.caso)+'</p>'+pregHTML({id:c.id,q:c.q,rows:5})+
+    '<button type="button" class="alt" data-claves="'+c.id+'"'+(v.trim().length<40&&!open?' aria-disabled="true"':'')+'>✅ Ver lo que no puede faltar</button><p class="lock" id="lk_'+c.id+'"'+(v.trim().length<40&&!open?'':' hidden')+'>Primero escribí tu respuesta.</p>'+
+    '<div class="claves" id="cl_'+c.id+'"'+(open?'':' hidden')+'><h4>Lo que no puede faltar</h4>'+c.claves.map(function(k,j){var id=c.id+'_k'+j;
+      return '<label class="chk"><input type="checkbox" data-kk="'+id+'"'+(S.k[id]?' checked':'')+'> '+md(k)+'</label>'}).join('')+'</div></section>'}).join('');
+}
+function conceptos(){
+  return '<div class="hero"><p class="kicker">Para repasar</p><h1>Conceptos clave</h1><p class="lead">Cada concepto con qué es, para qué sirve y una imagen para recordarlo.</p></div><section><div class="fgrid">'+
+  D.conceptos.map(function(c){return '<div class="ficha"><h4>'+esc(c[0])+'</h4><dl><dt>¿Qué es?</dt><dd>'+esc(c[1])+'</dd><dt>¿Para qué sirve?</dt><dd>'+esc(c[2])+'</dd><dt>🔦 Para recordarlo</dt><dd>'+esc(c[3])+'</dd></dl></div>'}).join('')+'</div></section>';
+}
+function cuaderno(){
+  var rows=S.bit.length?S.bit:[['','','','','','']];if(!S.bit.length)S.bit=rows;
+  var cols=['Fecha','Herramienta de IA','Prompt (texto exacto)','Respuesta de la IA (resumen)','¿La verifiqué? ¿Con qué fuente?','Mi decisión'];
+  return '<div class="hero"><p class="kicker">Todo lo que escribiste, en un lugar</p><h1>📒 Mi cuaderno</h1><p class="lead">Completá tus datos, el cuadro de integración y la bitácora de uso de IA. Después descargá todo en Word.</p></div>'+
+  '<section><h2>Mis datos</h2><div class="row"><div><label for="q_nombre">Nombre y apellido</label><input id="q_nombre" data-a="nombre" value="'+esc(S.a.nombre||'')+'" autocomplete="off"></div>'+
+  '<div><label for="q_curso">Curso</label><select id="q_curso" data-a="curso"><option value="">— elegir —</option>'+cursos().map(function(c){return '<option'+(c===S.a.curso?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></div></div>'+
+  '<h3>Mi avance</h3><ul class="av">'+E.map(function(e){var p=prog(e);return '<li><a href="#'+e.id+'">Estación '+e.n+' · '+esc(e.titulo)+'</a><div class="bar"><div style="width:'+Math.round(100*p[0]/p[1])+'%"></div></div><small>'+p[0]+' de '+p[1]+'</small></li>'}).join('')+
+  '<li><a href="#ipi">IPI · casos de práctica</a><small>'+D.ipi.filter(function(c){return A(c.id)}).length+' de '+D.ipi.length+'</small></li></ul></section>'+
+  '<section><h2>Cuadro de integración</h2><p>Con tus propias palabras (Taller integrador, bloque 4).</p>'+D.cuadro.map(function(c){
+    return '<div class="br"><h4>'+esc(c[1])+'</h4><label for="q_cu_'+c[0]+'_s">¿Qué significa para vos?</label><textarea id="q_cu_'+c[0]+'_s" data-a="cu_'+c[0]+'_s" rows="2">'+esc(S.a['cu_'+c[0]+'_s']||'')+'</textarea>'+
+    '<label for="q_cu_'+c[0]+'_e">Un ejemplo real</label><textarea id="q_cu_'+c[0]+'_e" data-a="cu_'+c[0]+'_e" rows="2">'+esc(S.a['cu_'+c[0]+'_e']||'')+'</textarea></div>'}).join('')+'</section>'+
+  '<section><h2>Bitácora de uso de IA</h2><p>Un registro por cada consulta a una IA: qué preguntaste, qué respondió y qué decidiste vos.</p><div id="bitR">'+bitHTML(cols)+'</div><button type="button" class="alt" id="bitAdd">+ Agregar registro</button></section>'+
+  '<section id="entrega"><h2>📥 Descargar y enviar</h2>'+
+  '<button type="button" id="bDocx">⬇️ Descargar mi cuaderno (Word)</button><button type="button" class="alt" id="bPrint">🖨️ Imprimir o guardar en PDF</button>'+
+  '<p>Si tu docente te lo pide, envialo por mail a <span class="mail">'+esc(CFG.email)+'</span>. Los botones abren el mail con el asunto escrito: <b>adjuntá el archivo con el clip 📎</b>.</p>'+
+  '<button type="button" id="bShare" hidden>📤 Compartir el archivo</button><a class="btn" id="bGmail" href="#" target="_blank" rel="noopener">✉️ Abrir Gmail</a><a class="btn alt" id="bMail" href="#">Abrir mi correo</a><button type="button" class="alt" id="bCopy">📋 Copiar los datos del mail</button>'+
+  '<p id="msg" role="status" aria-live="polite"></p>'+
+  '<details class="more"><summary>Copia de respaldo (para seguir en otra computadora)</summary><button type="button" class="alt" id="bBackup">💾 Descargar copia de respaldo</button><label class="btn alt file" for="fRestore">📂 Recuperar una copia<input type="file" id="fRestore" accept=".json,application/json"></label><button type="button" class="danger" id="bClear">Borrar todo</button></details></section>';
+}
+function bitHTML(cols){return S.bit.map(function(r,n){return '<div class="br"><div class="brh"><b>Registro '+(n+1)+'</b>'+(n?'<button type="button" class="mini" data-bdel="'+n+'">Quitar</button>':'')+'</div>'+
+  cols.map(function(c,k){var id='b_'+n+'_'+k;return '<label for="'+id+'">'+c+'</label>'+(k<2?'<input id="'+id+'" data-b="'+n+'" data-k="'+k+'" value="'+esc(r[k]||'')+'">':'<textarea id="'+id+'" data-b="'+n+'" data-k="'+k+'" rows="2">'+esc(r[k]||'')+'</textarea>')}).join('')+'</div>'}).join('')}
+var BCOLS=['Fecha','Herramienta de IA','Prompt (texto exacto)','Respuesta de la IA (resumen)','¿La verifiqué? ¿Con qué fuente?','Mi decisión'];
+function cursos(){return String(CFG.cursos).split(/\s*(?:,|\sy\s|\/)\s*/).filter(Boolean).map(function(c){return CFG.anio+' '+c}).concat(['Otro'])}
+
+/* ---------------- router ---------------- */
+var cur='';
+function route(){
+  var h=(location.hash||'#inicio').slice(1),parts=h.split('/'),id=parts[0]||'inicio',e=E.filter(function(x){return x.id===id})[0];
+  if(!e&&['ipi','conceptos','cuaderno'].indexOf(id)<0)id='inicio';
+  if(id!==cur){
+    $('app').innerHTML=e?estacion(e):id==='ipi'?ipi():id==='conceptos'?conceptos():id==='cuaderno'?cuaderno():home();
+    cur=id;nav(id);document.title=(e?'Estación '+e.n+' · '+e.titulo:id==='ipi'?'Prepará la IPI':id==='conceptos'?'Conceptos clave':id==='cuaderno'?'Mi cuaderno':'Tuco y la caja negra')+' · Núcleo '+CFG.nucleo;
+    if(id==='cuaderno')wireCuaderno();
+    if(!parts[1])window.scrollTo(0,0);
+  }
+  if(parts[1]){var t=$(id+'-'+parts[1]);if(t)t.scrollIntoView({block:'start'})}
+}
+window.addEventListener('hashchange',route);
+
+/* ---------------- eventos ---------------- */
+document.addEventListener('input',function(ev){var t=ev.target;
+  if(t.dataset.a!==undefined){S.a[t.dataset.a]=t.value;save();
+    var b=document.querySelector('[data-model="'+t.dataset.a+'"],[data-claves="'+t.dataset.a+'"]');
+    if(b&&t.value.trim().length>=40){b.removeAttribute('aria-disabled');var l=$('lk_'+t.dataset.a);if(l)l.hidden=true}
+    if(t.dataset.a==='nombre'||t.dataset.a==='curso')mailLinks();
+    if(t.dataset.a.indexOf('eps_')===0){var wid0=t.dataset.a.split('_')[1]+'_'+t.dataset.a.split('_')[2];delete S.k['eps_'+wid0+'_ok']}
+  }
+  else if(t.dataset.b!==undefined){S.bit[+t.dataset.b][+t.dataset.k]=t.value;save()}
+});
+document.addEventListener('change',function(ev){var t=ev.target;
+  if(t.dataset.a!==undefined&&t.tagName==='SELECT'){S.a[t.dataset.a]=t.value;save();mailLinks()}
+  if(t.dataset.kk){S.k[t.dataset.kk]=t.checked;save()}
+  if(t.dataset.mlx!==undefined){var L=S.k.mlx||[],n=t.dataset.mlx;S.k.mlx=t.checked?L.concat([n]):L.filter(function(x){return x!==n});save();rerender('e3_ml',mlHTML)}
+  if(t.dataset.priv){var P=S.k.priv||{};P[t.dataset.priv]=t.checked;S.k.priv=P;save();rerender('e4_priv',privHTML)}
+});
+function rerender(id,fn){var el=$('w_'+id);if(!el)return;var y=window.scrollY,tmp=document.createElement('div');tmp.innerHTML=fn({id:id});el.replaceWith(tmp.firstChild);window.scrollTo(0,y)}
+function findW(id){var r=null;E.forEach(function(e){e.accion.forEach(function(w){if(w.id===id)r=w})});return r}
+document.addEventListener('click',function(ev){var t=ev.target.closest('button,[data-mlt]');if(!t)return;var d=t.dataset;
+  if(d.cl){var st=S.c[d.cl]||(S.c[d.cl]={});st[d.i]=d.k;delete S.k['c_'+d.cl];save();rerenderC(d.cl);return}
+  if(d.chk){S.k['c_'+d.chk]=true;save();rerenderC(d.chk);return}
+  if(d.rst){S.c[d.rst]={};delete S.k['c_'+d.rst];save();rerenderC(d.rst);return}
+  if(d.eps!==undefined&&d.s!==undefined){S.k['eps_'+d.eps+'_s']=+d.s;save();rerender(d.eps,function(){return epsHTML(findW(d.eps))});return}
+  if(d.epschk){S.k['eps_'+d.epschk+'_ok']=true;save();rerender(d.epschk,function(){return epsHTML(findW(d.epschk))});return}
+  if(d.mlt!==undefined){S.k.mlt=+d.mlt;save();rerender('e3_ml',mlHTML);return}
+  if(d.sem){S.sem[d.sem]=d.v;save();document.querySelectorAll('[data-sem="'+d.sem+'"]').forEach(function(b){var on=b.dataset.v===d.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return}
+  if(d.model||d.claves){var id=d.model||d.claves;if(t.getAttribute('aria-disabled')){var l=$('lk_'+id);if(l){l.hidden=false;l.classList.add('shake');setTimeout(function(){l.classList.remove('shake')},500)}var q=$('q_'+id);if(q)q.focus();return}
+    S.k['m_'+id]=true;save();var m=$((d.model?'md_':'cl_')+id);if(m)m.hidden=false;return}
+  if(t.id==='bitAdd'){S.bit.push(['','','','','','']);save();$('bitR').innerHTML=bitHTML(BCOLS);return}
+  if(d.bdel!==undefined){if(!confirm('¿Quitar este registro?'))return;S.bit.splice(+d.bdel,1);save();$('bitR').innerHTML=bitHTML(BCOLS);return}
+});
+function rerenderC(id){rerender(id,function(){return clasifHTML(findW(id))})}
+
+/* ---------------- exportar ---------------- */
+function g(v){return (v||'').trim()||'(sin completar)'}
+function collect(){
+  var o=[];
+  E.forEach(function(e){o.push({h:'Estación '+e.n+' · '+e.titulo+' ('+e.guia+')'});
+    o.push({l:'Disparador: '+plain(e.disparador.preg.q),v:g(S.a[e.disparador.preg.id])});
+    o.push({l:'Mochila (lo que ya traía): '+plain(e.mochila.trae),v:g(S.a[e.id+'_trae'])});
+    e.accion.forEach(function(w){
+      if(w.w==='preg')o.push({l:plain(w.q),v:g(S.a[w.id])});
+      if(w.w==='grupo')w.pregs.forEach(function(p){o.push({l:plain(w.titulo)+' · '+plain(p.q),v:g(S.a[p.id])})});
+      if(w.w==='campos'){o.push({s:plain(w.titulo)});w.campos.forEach(function(c){o.push({l:plain(c.l),v:g(S.a[w.id+'_'+c.id])})})}
+      if(w.w==='clasif'){var st=S.c[w.id]||{},ok=w.items.filter(function(it,i){return st[i]===it[1]}).length;o.push({l:plain(w.titulo),v:S.k['c_'+w.id]?ok+' de '+w.items.length+' correctas':'(sin comprobar)'})}
+      if(w.w==='eps'){var sel=S.k['eps_'+w.id+'_s']||0,sy=w.sistemas[sel];o.push({s:plain(w.titulo)+' · '+sy.nombre});[['e','Entrada'],['p','Proceso'],['s','Salida']].forEach(function(k){o.push({l:k[1],v:g(S.a['eps_'+w.id+'_'+sel+'_'+k[0]])})})}
+      if(w.w==='ml')o.push({l:'Laboratorio del Tucobot: ejemplos que agregué',v:(S.k.mlx||[]).join(', ')||'(ninguno)'});
+      if(w.w==='priv'){var P=S.k.priv||{};o.push({l:'Simulador de privacidad: opciones que desactivé',v:PRIV.filter(function(x){return P[x[0]]===false}).map(function(x){return x[1]}).join(', ')||'(ninguna)'})}
+    });
+    if(e.cierre.semaforo)o.push({l:'Semáforo ético',v:(S.sem[e.id+'_sem']||'(sin elegir)')+' · '+g(S.a[e.id+'_sem_por'])});
+    o.push({l:'Cierre: '+plain(e.cierre.preg.q),v:g(S.a[e.cierre.preg.id])});
+  });
+  o.push({h:'Prepará la IPI · casos de práctica'});
+  D.ipi.forEach(function(c,i){o.push({l:'Caso '+(i+1)+' ('+c.tema+'): '+plain(c.caso)+' '+plain(c.q),v:g(S.a[c.id])})});
+  o.push({h:'Cuadro de integración'});
+  D.cuadro.forEach(function(c){o.push({l:c[1]+' · ¿Qué significa para mí?',v:g(S.a['cu_'+c[0]+'_s'])},{l:c[1]+' · Un ejemplo real',v:g(S.a['cu_'+c[0]+'_e'])})});
+  o.push({h:'Bitácora de uso de IA'});
+  S.bit.forEach(function(r,n){if(!r.some(function(x){return (x||'').trim()}))return;o.push({s:'Registro '+(n+1)});BCOLS.forEach(function(c,k){o.push({l:c,v:g(r[k])})})});
+  return o;
+}
+var X=function(s){return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+function runs(s,o){o=o||{};var pr='<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>'+(o.b?'<w:b/>':'')+(o.c?'<w:color w:val="'+o.c+'"/>':'')+'<w:sz w:val="'+(o.sz||22)+'"/></w:rPr>';
+  return String(s).split('\n').map(function(l,j){return '<w:r>'+pr+(j?'<w:br/>':'')+'<w:t xml:space="preserve">'+X(l)+'</w:t></w:r>'}).join('')}
+function para(s,o){o=o||{};return '<w:p><w:pPr>'+(o.keep?'<w:keepNext/>':'')+'<w:spacing w:before="'+(o.bf||0)+'" w:after="'+(o.af==null?120:o.af)+'"/></w:pPr>'+runs(s,o)+'</w:p>'}
+function docBody(){var b=para('Núcleo '+CFG.nucleo+' · '+CFG.titulo,{sz:20,c:'666666',af:40})+para('Tuco y la caja negra · Mi cuaderno',{b:1,sz:34,c:'1F4FA3',af:120});
+  [['Estudiante',S.a.nombre],['Curso',S.a.curso],['Institución',CFG.institucion],['Espacio curricular',CFG.materia],['Fecha',hoy()]].forEach(function(r){b+=para(r[0]+': '+g(r[1]),{af:40})});
+  collect().forEach(function(x){if(x.h)b+=para(x.h,{b:1,sz:28,c:'1F4FA3',bf:280,af:100,keep:1});else if(x.s)b+=para(x.s,{b:1,sz:24,c:'0F7B6C',bf:160,af:60,keep:1});else b+=para(x.l,{b:1,af:20,keep:1})+para(x.v,{c:x.v.charAt(0)==='('?'888888':'000000'})});
+  return b+para('Documento generado el '+hoy()+' · '+CFG.institucion,{sz:18,c:'888888',bf:240})}
+function crc(b){var t=crc.t;if(!t){t=crc.t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}var r=-1;for(var i=0;i<b.length;i++)r=t[(r^b[i])&255]^(r>>>8);return(r^-1)>>>0}
+function zip(files){var enc=new TextEncoder(),parts=[],cd=[],off=0;
+  files.forEach(function(f){var nb=enc.encode(f[0]),d=enc.encode(f[1]),c=crc(d),lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(12,0x21,true);lh.setUint32(14,c,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(lh.buffer),nb,d);var ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);ch.setUint32(16,c,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+    cd.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+d.length});
+  var cdl=cd.reduce(function(a,b){return a+b.length},0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+  return new Blob(parts.concat(cd,[new Uint8Array(e.buffer)]),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function toDocx(){var W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+   ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+   ['word/document.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document '+W+'><w:body>'+docBody()+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>']])}
+var slug=function(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w ]/g,'').trim().replace(/\s+/g,'_').slice(0,40)};
+function fname(ext){return ('N'+slug(CFG.nucleo)+'_Cuaderno_'+[slug(S.a.curso),slug(S.a.nombre)].filter(Boolean).join('_')).replace(/__+/g,'_')+'.'+ext}
+function msg(t,err){var m=$('msg');if(m){m.textContent=t;m.className=err?'err':''}}
+function need(){var f=[];if(!A('curso'))f.push('curso');if(!A('nombre'))f.push('nombre y apellido');if(f.length){msg('Antes de descargar, completá: '+f.join(' y ')+' (arriba, en «Mis datos»).',1);var q=$(A('nombre')?'q_curso':'q_nombre');if(q){q.focus();q.scrollIntoView({block:'center'})}return false}return true}
+function download(name,data){var blob=data instanceof Blob?data:new Blob([data],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function subject(){return 'Núcleo '+CFG.nucleo+' · Mi cuaderno · '+(A('curso')||'curso')+' · '+(A('nombre')||'nombre')}
+function body(){return 'Hola, profe:\n\nLe envío mi cuaderno del Núcleo '+CFG.nucleo+' ('+CFG.titulo+').\n\nEstudiante: '+(A('nombre')||'—')+'\nCurso: '+(A('curso')||'—')+'\nArchivo adjunto: '+fname('docx')+'\n\nSaludos.'}
+function mailLinks(){var e=encodeURIComponent,gm=$('bGmail'),ml=$('bMail');if(gm)gm.href='https://mail.google.com/mail/?view=cm&fs=1&to='+e(CFG.email)+'&su='+e(subject())+'&body='+e(body());if(ml)ml.href='mailto:'+CFG.email+'?subject='+e(subject())+'&body='+e(body())}
+function wireCuaderno(){
+  mailLinks();
+  $('bDocx').onclick=function(){if(!need())return;download(fname('docx'),toDocx());msg('✔ Se descargó '+fname('docx')+'. Está en tu carpeta Descargas.')};
+  $('bPrint').onclick=function(){try{window.print()}catch(e){msg('Imprimir no está disponible en esta vista.',1)}};
+  $('bCopy').onclick=function(){var t='Para: '+CFG.email+'\nAsunto: '+subject()+'\n\n'+body();if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msg('✔ Se copió el texto del mail. Pegalo en tu correo y adjuntá el archivo.')},function(){msg('No se pudo copiar. Escribí a '+CFG.email,1)});else msg('No se pudo copiar. Escribí a '+CFG.email,1)};
+  [$('bGmail'),$('bMail')].forEach(function(b){b.addEventListener('click',function(ev){if(!A('curso')||!A('nombre')){ev.preventDefault();need()}})});
+  try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.docx',{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})]})){$('bShare').hidden=false;$('bShare').onclick=function(){if(!need())return;navigator.share({files:[new File([toDocx()],fname('docx'),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})],title:subject(),text:body()}).catch(function(){})}}}catch(e){}
+  $('bBackup').onclick=function(){download(fname('json').replace('.json','_respaldo.json'),JSON.stringify({app:'tuco-nucleo',nucleo:CFG.nucleo,fecha:new Date().toISOString(),datos:S},null,1));msg('✔ Copia de respaldo descargada.')};
+  $('fRestore').onchange=function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j||j.app!=='tuco-nucleo'||!j.datos)throw 0;if(!confirm('Se va a reemplazar lo que tenés guardado por la copia. ¿Continuar?'))return;S=Object.assign({a:{},c:{},k:{},bit:[],sem:{}},j.datos);save();cur='';route();msg('✔ Copia recuperada.')}catch(e){msg('Ese archivo no es una copia de respaldo válida.',1)}};r.readAsText(f);ev.target.value=''};
+  $('bClear').onclick=function(){if(!confirm('¿Borrar todo lo que escribiste en este núcleo? No se puede deshacer.'))return;S={a:{},c:{},k:{},bit:[],sem:{}};save();cur='';route()};
+}
+
+/* ---------------- tema ---------------- */
+(function(){var r=document.documentElement,b=$('theme');function c(){return r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+  function l(){b.textContent=c()==='dark'?'☀️ Claro':'🌙 Oscuro'}l();b.onclick=function(){var d=c()==='dark'?'light':'dark';r.dataset.theme=d;try{localStorage.setItem('psentido_tema',d)}catch(e){}l()}})();
+route();save();
+})();
+</script>
+</body>
+</html>
