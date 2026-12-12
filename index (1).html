@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%231f4fa3%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Educación Tecnológica · Núcleos</title>
+<meta name="description" content="Página de inicio: elegí el núcleo y accedé a sus sitios.">
+<script>try{var t=localStorage.getItem('psentido_tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>:root{color-scheme:light dark;
+--bg:light-dark(#f6f7fb,#11151c);--card:light-dark(#fff,#1a2029);--card2:light-dark(#eef2fb,#232b37);
+--ink:light-dark(#1d2433,#e6e9ef);--mute:light-dark(#566074,#a9b1bf);--line:light-dark(#d9deea,#334050);
+--acc:light-dark(#1f4fa3,#8fb3ff);--acc2:light-dark(#0f7b6c,#5fd3bf);--accbg:light-dark(#e8f0fe,#1d2a44);
+--ok:light-dark(#1a7f4b,#5fd38f);--okbg:light-dark(#e7f6ee,#16301f);--bad:light-dark(#b42318,#ff8b80);--badbg:light-dark(#fdecea,#3a1d1b);
+--warn:light-dark(#8a5a00,#ffcf66);--warnbg:light-dark(#fff5e0,#352a12);
+--r:14px;--sh:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Noto Sans",Arial,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+.top{background:linear-gradient(120deg,#1f4fa3,#0f7b6c);color:#fff;padding:14px 18px 16px}
+.top .inst{font-size:.82rem;opacity:.9;margin:0;letter-spacing:.02em}
+.top .tit{font-size:1.08rem;font-weight:700;margin:2px 0 0}
+.steps{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:6px 10px;overflow-x:auto;scrollbar-width:thin}
+.steps a{white-space:nowrap;text-decoration:none;color:var(--mute);font-weight:600;font-size:.9rem;padding:7px 11px;border-radius:999px}
+.steps a:hover{background:var(--card2)}
+.steps a[aria-current=page]{background:var(--acc);color:light-dark(#fff,#0b1220)}
+.steps .sp{flex:1}
+.steps a.hub{color:var(--acc);border:1px solid var(--line);margin-right:6px}
+.theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 10px;font-size:.85rem;cursor:pointer;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:18px 16px 40px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 18px;box-shadow:var(--sh);margin-bottom:18px}
+.kicker{display:inline-block;background:var(--accbg);color:var(--acc);font-weight:700;font-size:.82rem;border-radius:999px;padding:3px 12px;margin:0 0 8px}
+h1{font-size:clamp(1.5rem,4.5vw,2.05rem);line-height:1.2;margin:.1em 0 .35em}
+.lead{font-size:1.06rem;color:var(--mute);margin:0 0 12px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;text-decoration:none;font-size:.88rem;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--ink);background:var(--card2)}
+.toc a.hl{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1220)}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 22px 18px;margin:0 0 18px;box-shadow:var(--sh)}
+h2{font-size:1.38rem;line-height:1.25;margin:18px 0 10px;color:var(--acc)}
+h3{font-size:1.12rem;margin:20px 0 6px}
+h4{margin:0 0 4px}
+p{margin:.45em 0 .8em}
+ul,ol{padding-left:1.4em;margin:.3em 0 .9em}li{margin:.25em 0}
+strong{font-weight:700}
+.callout{border-left:5px solid var(--acc);background:var(--accbg);padding:12px 15px;border-radius:0 10px 10px 0;margin:12px 0;white-space:pre-line}
+.callout.warn{border-color:var(--warn);background:var(--warnbg)}
+.callout.goal{border-color:var(--acc2);background:light-dark(#e6f6f3,#15302c)}
+.callout.info{border-color:var(--acc2)}
+pre{background:light-dark(#f2f4f8,#0c1016);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:14.5px/1.55 ui-monospace,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;margin:6px 0 12px;tab-size:4}
+.cap{font-weight:700;margin-bottom:2px}
+.tw{overflow-x:auto;margin:8px 0 14px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card2);font-weight:700}
+tr:last-child td{border-bottom:0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.cmp>div{border-radius:10px;padding:10px 13px}
+.cmp .bad{background:var(--badbg);border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.cmp .good{background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.cmp .bad b{color:var(--bad)}.cmp .good b{color:var(--ok)}
+.cmp p{margin:.3em 0 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px;margin:8px 0 12px}
+.ficha{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--card2)}
+.ficha h4{color:var(--acc);font-size:1.02rem}
+.ficha dl{margin:0;font-size:.93rem}.ficha dt{font-weight:700;color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;margin-top:6px}.ficha dd{margin:0}
+.sym{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.sym figure{margin:0;text-align:center;font-size:.85rem}
+.sym svg{width:100%;max-width:140px;height:auto}
+svg .sh{fill:var(--accbg);stroke:var(--ink);stroke-width:1.6}
+svg text{fill:var(--ink);font:13px system-ui,sans-serif;text-anchor:middle}
+svg text.sm{font-size:12px}svg text.lb{font-weight:700;text-anchor:start;fill:var(--acc2)}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}svg .ahd{fill:var(--ink)}
+.flow{margin:10px auto 16px;max-width:480px;text-align:center}.flow svg{width:100%;height:auto}
+.flow figcaption{font-size:.9rem;color:var(--mute)}
+/* formulario */
+#trabajo{border:2px solid var(--acc)}
+.saved{font-size:.88rem;color:var(--ok);margin:0 0 6px}
+label{display:block;font-weight:650;margin:12px 0 4px}
+.req{color:var(--bad)}
+.help{font-size:.9rem;color:var(--mute);margin:-2px 0 6px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:light-dark(#fff,#0f141b);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px}
+textarea{resize:vertical;min-height:2.6em}
+textarea.mono{font:15px/1.5 ui-monospace,Consolas,"DejaVu Sans Mono",monospace;white-space:pre;overflow-x:auto}
+input:focus,textarea:focus,select:focus{outline:3px solid color-mix(in srgb,var(--acc) 35%,transparent);border-color:var(--acc)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.br{border:1px solid var(--line);border-radius:12px;padding:4px 13px 12px;margin:10px 0;background:var(--card2)}
+.brh{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.brh small{color:var(--mute)}
+.it{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.it .itl{margin:0;font-weight:500}
+.ct{margin:18px 0 4px;color:var(--acc)}
+select.st[data-v=Listo]{background:var(--okbg);border-color:var(--ok)}
+select.st[data-v="En proceso"]{background:var(--warnbg);border-color:var(--warn)}
+select.st[data-v=Falta]{background:var(--badbg);border-color:var(--bad)}
+.bar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .3s}
+.bar.big{height:16px}
+.self{list-style:none;padding:0}.self label{font-weight:500;display:flex;gap:9px;align-items:flex-start;margin:6px 0}
+.self input{width:auto;margin-top:.35em;transform:scale(1.25)}
+button,.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:650;font-size:.95rem;border:0;border-radius:10px;padding:10px 15px;background:var(--acc);color:light-dark(#fff,#0b1220);cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+button:hover,.btn:hover{filter:brightness(1.08)}
+button.alt,.btn.alt{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+button.mini{padding:4px 10px;font-size:.82rem;background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+/* entrega */
+#entrega{border:2px solid var(--acc2)}
+.pasos{list-style:none;padding:0;counter-reset:p}
+.pasos>li{counter-increment:p;position:relative;padding:4px 0 12px 48px;margin:8px 0;border-bottom:1px solid var(--line)}
+.pasos>li:last-child{border-bottom:0}
+.pasos>li::before{content:counter(p);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--acc2);color:#fff;font-weight:800;display:grid;place-items:center}
+.pasos h3{margin:4px 0}
+.mail{font-weight:700;font-size:1.05rem;user-select:all;display:inline-block;white-space:nowrap}
+code{font-family:ui-monospace,Consolas,monospace;background:var(--card2);padding:1px 5px;border-radius:5px;font-size:.92em;word-break:break-word}
+#msg{min-height:1.4em;font-weight:650;color:var(--ok);margin:8px 0}
+#msg.err{color:var(--bad)}
+details.more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.more summary{cursor:pointer;font-weight:650;color:var(--acc)}
+.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pie-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer{text-align:center;font-size:.85rem;color:var(--mute);padding:18px 16px 30px;border-top:1px solid var(--line);background:var(--card)}
+footer p{margin:.2em 0}
+/* índice */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+a.card:hover{border-color:var(--acc);box-shadow:var(--sh)}
+.card .n{font-size:.8rem;font-weight:800;color:var(--acc2);text-transform:uppercase;letter-spacing:.04em}
+.card h3{margin:2px 0 4px;color:var(--acc)}
+.card p{margin:0;font-size:.93rem;color:var(--mute)}
+.card .tag{display:inline-block;margin-top:8px;font-size:.8rem;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pct{font-size:1.6rem;font-weight:800;color:var(--acc)}
+@media (max-width:640px){
+ body{font-size:16.5px}
+ main{padding:12px 10px 30px}
+ section,.hero{padding:4px 15px 14px;border-radius:12px}.hero{padding:16px 15px 14px}
+ .row,.cmp{grid-template-columns:1fr}
+ .sym{grid-template-columns:1fr 1fr}
+ .it{grid-template-columns:1fr}
+ .pasos>li{padding-left:42px}
+ th,td{padding:7px 8px}
+}
+@media print{
+ :root{color-scheme:light}
+ body{background:#fff;font-size:11pt}
+ .steps,.toc,#entrega,.pie-nav,button,.btn,.theme,.saved,#prog,details{display:none!important}
+ section,.hero{box-shadow:none;border:1px solid #bbb;break-inside:auto}
+ #trabajo{break-before:page}
+ h2,h3,.ficha,.br,.cmp,tr,.it{break-inside:avoid}h2,h3{break-after:avoid}
+ input,textarea,select{display:none!important}
+ .pv{border:1px solid #999;border-radius:6px;padding:6px 8px;white-space:pre-wrap;min-height:1.6em;margin:2px 0 6px}
+ .top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ footer{border:0}
+}
+
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:12px 0 4px}
+.nuc{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;text-decoration:none;cursor:pointer;min-height:170px}
+.nuc:hover{border-color:var(--acc);box-shadow:var(--sh)}
+.nuc .num{font-size:2.6rem;font-weight:800;line-height:1;color:var(--acc)}
+.nuc .lbl{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--acc2)}
+.nuc h3{margin:2px 0;font-size:1.06rem}
+.nuc p{margin:0;font-size:.92rem;color:var(--mute)}
+.nuc .cnt{margin-top:auto;padding-top:8px;font-size:.85rem;font-weight:700;color:var(--acc)}
+.nuc.vacio .cnt{color:var(--mute)}
+.nuc.actual{border:2px solid var(--acc2);background:light-dark(#e6f6f3,#15302c)}
+.badge{position:absolute;top:12px;right:12px;font-size:.75rem;font-weight:800;background:var(--acc2);color:light-dark(#fff,#0b1220);border-radius:999px;padding:3px 10px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:12px 0}
+.sit{display:flex;flex-direction:column;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);text-decoration:none}
+a.sit:hover{border-color:var(--acc);box-shadow:var(--sh)}
+.sit .ico{font-size:1.9rem;line-height:1}
+.sit h3{margin:0;color:var(--acc);font-size:1.08rem}
+.sit p{margin:0;font-size:.93rem;color:var(--mute)}
+.sit .tipo{align-self:flex-start;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--acc2)}
+.sit .go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--acc)}
+.sit.pronto{opacity:.7}.sit.pronto .go{color:var(--mute)}
+.vacio-msg{padding:18px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
+.back{margin:14px 0 4px}
+</style>
+</head>
+<body>
+<header class="top"><p class="inst" id="hInst">Instituto Nuestra Señora del Carmen</p><p class="tit" id="hTit">Educación Tecnológica</p></header>
+<nav class="steps" aria-label="Núcleos" id="nav"></nav>
+<main id="app"><noscript><section><p><b>Esta página necesita JavaScript activado.</b></p></section></noscript></main>
+<footer><p id="fInst"></p><p>Diseñado por <b id="fDoc"></b> · Consultas: <span id="fMail"></span></p><p id="fCopy"></p></footer>
+<script src="sitios.js"></script>
+<script>
+(function(){
+"use strict";
+var DEF={institucion:"Instituto Nuestra Señora del Carmen",nivel:"Nivel Secundario",materia:"Educación Tecnológica",anio:"3.er año",cursos:"A y B",ciclo:"2027",docente:"Esp. Ing. Astri Edith Andrada Tivani",email:"astriandrada@gmail.com",actual:"4",
+nucleos:[{numero:"1",titulo:"Núcleo 1",descripcion:"",sitios:[]},{numero:"2",titulo:"Núcleo 2",descripcion:"",sitios:[]},{numero:"3",titulo:"Núcleo 3",descripcion:"",sitios:[]},
+{numero:"4",titulo:"Soluciones con sentido: innovación para mi comunidad",descripcion:"Proyecto tecnológico por fases.",sitios:[{titulo:"Proyectos con sentido · Cuadernillos por fases",descripcion:"Teoría, conceptos clave y actividades de las Fases 1 a 4.",url:"nucleo4/index.html",tipo:"Proyecto",icono:"🛠️"}]}]};
+var S=Object.assign({},DEF,window.SITIO||{});
+var N=Array.isArray(S.nucleos)&&S.nucleos.length?S.nucleos:DEF.nucleos;
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")};
+var safe=function(u){u=String(u||"").trim();if(!u)return "";if(/^(javascript|data|vbscript):/i.test(u))return "";return u};
+var list=function(n){return (n.sitios||[]).filter(function(x){return x&&x.titulo})};
+var ext=function(u){return /^https?:/i.test(u)&&u.indexOf(location.host)<0};
+
+$("hInst").textContent=S.institucion+" · "+S.nivel+" · "+S.anio+" "+S.cursos;
+$("hTit").textContent=S.materia+" · Ciclo lectivo "+S.ciclo;
+$("fInst").textContent=S.institucion+" · "+S.nivel+" · "+S.anio;
+$("fDoc").textContent=S.docente;$("fMail").textContent=S.email;
+$("fCopy").textContent="Material de uso exclusivo institucional · © "+S.ciclo;
+
+function nav(cur){
+  $("nav").innerHTML='<a href="#"'+(cur?"":' aria-current="page"')+'>Inicio</a>'+N.map(function(n){
+    return '<a href="#nucleo-'+esc(n.numero)+'"'+(cur===String(n.numero)?' aria-current="page"':"")+'>Núcleo '+esc(n.numero)+'</a>'}).join("")+
+    '<span class="sp"></span><button type="button" class="theme" id="theme"></button>';
+  theme();var a=$("nav").querySelector('[aria-current]');if(a)$("nav").scrollLeft=Math.max(0,a.offsetLeft-60);
+}
+function home(){
+  nav("");document.title=S.materia+" · Núcleos";
+  $("app").innerHTML='<div class="hero"><p class="kicker">'+esc(S.anio+" "+S.cursos)+' · Ciclo lectivo '+esc(S.ciclo)+'</p>'+
+  '<h1>'+esc(S.materia)+'</h1><p class="lead">Elegí el núcleo que estás trabajando para ver sus sitios: teoría, práctica y proyectos.</p>'+
+  '<p>Diseñado por <b>'+esc(S.docente)+'</b></p></div>'+
+  '<section><h2>Núcleos</h2><div class="ngrid">'+N.map(function(n){
+    var k=list(n).length,act=String(S.actual)===String(n.numero);
+    return '<a class="nuc'+(k?"":" vacio")+(act?" actual":"")+'" href="#nucleo-'+esc(n.numero)+'">'+(act?'<span class="badge">Estamos acá</span>':"")+
+    '<span class="lbl">Núcleo</span><span class="num">'+esc(n.numero)+'</span>'+
+    (n.titulo&&n.titulo!=="Núcleo "+n.numero?'<h3>'+esc(n.titulo)+'</h3>':"")+(n.descripcion?'<p>'+esc(n.descripcion)+'</p>':"")+
+    '<span class="cnt">'+(k?(k===1?"1 sitio":k+" sitios")+" →":"Próximamente")+'</span></a>'}).join("")+'</div></section>'+
+  '<section><h2>¿Cómo se usa?</h2><ol class="pasos"><li><h3>Elegí el núcleo</h3><p>El que está marcado con «Estamos acá» es el que se trabaja ahora.</p></li>'+
+  '<li><h3>Entrá al sitio</h3><p>Cada núcleo reúne sus sitios de teoría, práctica o proyecto.</p></li>'+
+  '<li><h3>Volvé cuando quieras</h3><p>Desde cualquier sitio, el botón «🏠 Núcleos» te trae de nuevo a esta página.</p></li></ol></section>';
+}
+function nucleo(n){
+  nav(String(n.numero));document.title="Núcleo "+n.numero+" · "+S.materia;
+  var L=list(n);
+  $("app").innerHTML='<p class="back"><a class="btn alt" href="#">← Todos los núcleos</a></p>'+
+  '<div class="hero"><p class="kicker">Núcleo '+esc(n.numero)+(String(S.actual)===String(n.numero)?" · Estamos acá":"")+'</p>'+
+  '<h1>'+esc(n.titulo||("Núcleo "+n.numero))+'</h1>'+(n.descripcion?'<p class="lead">'+esc(n.descripcion)+'</p>':"")+'</div>'+
+  '<section><h2>Sitios del núcleo</h2>'+(L.length?'<div class="sgrid">'+L.map(function(x){
+    var u=safe(x.url),body=(x.icono?'<span class="ico" aria-hidden="true">'+esc(x.icono)+'</span>':"")+(x.tipo?'<span class="tipo">'+esc(x.tipo)+'</span>':"")+
+    '<h3>'+esc(x.titulo)+'</h3>'+(x.descripcion?'<p>'+esc(x.descripcion)+'</p>':"")+'<span class="go">'+(u?"Abrir sitio →":"Próximamente")+'</span>';
+    return u?'<a class="sit" href="'+esc(u)+'"'+(ext(u)?' target="_blank" rel="noopener"':"")+'>'+body+'</a>':'<div class="sit pronto">'+body+'</div>'}).join("")+'</div>'
+    :'<p class="vacio-msg">Todavía no hay sitios para este núcleo. Van a aparecer acá cuando estén listos.</p>')+'</section>'+
+  '<nav class="pie-nav" aria-label="Otros núcleos">'+pn(n)+'</nav>';
+}
+function pn(n){var i=N.indexOf(n),a=N[i-1],b=N[i+1];
+  return (a?'<a class="btn alt" href="#nucleo-'+esc(a.numero)+'">← Núcleo '+esc(a.numero)+'</a>':'<span></span>')+(b?'<a class="btn" href="#nucleo-'+esc(b.numero)+'">Núcleo '+esc(b.numero)+' →</a>':'<a class="btn" href="#">Inicio</a>')}
+function route(){
+  var m=location.hash.match(/^#nucleo-(.+)$/),n=m&&N.filter(function(x){return String(x.numero)===decodeURIComponent(m[1])})[0];
+  if(n)nucleo(n);else home();
+  window.scrollTo(0,0);
+}
+function theme(){var r=document.documentElement,b=$("theme");
+  function cur(){return r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+  function lab(){b.textContent=cur()==="dark"?"☀️ Modo claro":"🌙 Modo oscuro"}
+  lab();b.onclick=function(){var d=cur()==="dark"?"light":"dark";r.dataset.theme=d;try{localStorage.setItem("psentido_tema",d)}catch(e){}lab()}}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
